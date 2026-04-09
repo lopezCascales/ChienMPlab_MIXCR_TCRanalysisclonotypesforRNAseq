@@ -7,5 +7,1636 @@ MiLib v3.5.0 (rev=b6cfcdc2af)
 Built-in V/D/J/C library: repseqio.v5.1
 
 
+Library search path:
+- built-in libraries
+- run inside the directory with fast folder files.
 
 ##################################################################################################################
+Output running example> 
+
+========================================
+Processing: C01 (1000)
+========================================
+
+>>>>>>>>>>>>>>>>>>>>>>> mixcr align <<<<<<<<<<<<<<<<<<<<<<<
+Running:
+mixcr align --report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/C01_rnaseq.align.report.txt --json-report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/C01_rnaseq.align.report.json --preset rna-seq --save-output-file-names /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/C01_rnaseq.align.list.tsv --species hsa /home/lopez_cascales/LABMEMBERS/RENO/fastq/I25-1078-C01_S7_R1_001.fastq.gz /home/lopez_cascales/LABMEMBERS/RENO/fastq/I25-1078-C01_S7_R2_001.fastq.gz /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/C01_rnaseq.alignments.vdjca
+Alignment: 0%
+Alignment: 10.5%  ETA: 00:01:50
+Alignment: 21.2%  ETA: 00:01:28
+Alignment: 31.9%  ETA: 00:01:16
+Alignment: 42.6%  ETA: 00:01:04
+Alignment: 53.1%  ETA: 00:00:53
+Alignment: 63.3%  ETA: 00:00:43
+Alignment: 73.5%  ETA: 00:00:31
+Alignment: 83.7%  ETA: 00:00:19
+Alignment: 93.7%  ETA: 00:00:07
+====================== report: align ======================
+Analysis time: 1.95m
+Total sequencing reads: 20161756
+Successfully aligned reads: 4666 (0.02%)
+Coverage (percent of successfully aligned):
+  CDR3: 595 (12.75%)
+  FR3_TO_FR4: 0 (0%)
+  CDR2_TO_FR4: 0 (0%)
+  FR2_TO_FR4: 0 (0%)
+  CDR1_TO_FR4: 0 (0%)
+  VDJRegion: 0 (0%)
+Alignment failed: no hits (not TCR/IG?): 19595641 (97.19%)
+Alignment failed: no CDR3 parts: 9476 (0.05%)
+Alignment failed: low total score: 551973 (2.74%)
+Overlapped: 9777063 (48.49%)
+Overlapped and aligned: 1541 (0.01%)
+Overlapped and not aligned: 9775522 (48.49%)
+Alignment-aided overlaps, percent of overlapped and aligned: 225 (14.6%)
+No CDR3 parts alignments, percent of successfully aligned: 113 (2.42%)
+Partial aligned reads, percent of successfully aligned: 3958 (84.83%)
+J gene chimeras: 11 (0%)
+Paired-end alignment conflicts eliminated: 1 (0%)
+Realigned with forced non-floating bound: 20769836 (103.02%)
+Realigned with forced non-floating right bound in left read: 738 (0%)
+Realigned with forced non-floating left bound in right read: 738 (0%)
+TRA chains: 823 (17.64%)
+TRA non-functional: 15 (1.82%)
+TRB chains: 3583 (76.79%)
+TRB non-functional: 7 (0.2%)
+TRD chains: 2 (0.04%)
+TRD non-functional: 0 (0%)
+TRG chains: 37 (0.79%)
+TRG non-functional: 6 (16.22%)
+TRAD chains: 211 (4.52%)
+TRAD non-functional: 0 (0%)
+IGH chains: 4 (0.09%)
+IGH non-functional: 0 (0%)
+IGL chains: 6 (0.13%)
+IGL non-functional: 0 (0%)
+Trimming report:
+  R1 reads trimmed left: 57216 (0.28%)
+  R1 reads trimmed right: 2 (0%)
+  Average R1 nucleotides trimmed left: 0.008501392438238019
+  Average R1 nucleotides trimmed right: 9.919770877100189E-8
+  R2 reads trimmed left: 1 (0%)
+  R2 reads trimmed right: 13 (0%)
+  Average R2 nucleotides trimmed left: 9.919770877100189E-8
+  Average R2 nucleotides trimmed right: 2.9759312631300566E-6
+
+>>>>>>>>>>>>>>>>>> mixcr assemblePartial <<<<<<<<<<<<<<<<<<
+Running:
+mixcr assemblePartial --report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/C01_rnaseq.assemblePartial.report.txt --json-report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/C01_rnaseq.assemblePartial.report.json /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/C01_rnaseq.alignments.vdjca /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/C01_rnaseq.passembled.1.vdjca
+Building index: 0%
+Searching for overlaps: 0%
+================= report: assemblePartial =================
+Analysis time: 266ms
+Total alignments analysed: 4666
+Number of output alignments: 4499 (96.42%)
+Alignments already with CDR3 (no overlapping is performed): 898 (19.25%)
+Successfully overlapped alignments: 167 (3.58%)
+Left parts with too small N-region (failed to extract k-mer): 710 (15.22%)
+Extracted k-mer diversity: 3837
+Dropped due to wildcard in k-mer: 0 (0%)
+Dropped due to too short NRegion parts in overlap: 126 (2.7%)
+Dropped overlaps with empty N region due to no complete NDN coverage: 1 (0.02%)
+Number of left-side alignments: 752 (16.12%)
+Number of right-side alignments: 2490 (53.36%)
+Complex overlaps: 0 (0%)
+Over-overlaps: 0 (0%)
+Partial alignments written to output: 3434 (73.6%)
+
+>>>>>>>>>>>>>>>>>> mixcr assemblePartial <<<<<<<<<<<<<<<<<<
+Running:
+mixcr assemblePartial --report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/C01_rnaseq.assemblePartial.report.txt --json-report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/C01_rnaseq.assemblePartial.report.json /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/C01_rnaseq.passembled.1.vdjca /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/C01_rnaseq.passembled.2.vdjca
+Building index: 0%
+Searching for overlaps: 0%
+================= report: assemblePartial =================
+Analysis time: 71ms
+Total alignments analysed: 4499
+Number of output alignments: 4498 (99.98%)
+Alignments already with CDR3 (no overlapping is performed): 1065 (23.67%)
+Successfully overlapped alignments: 1 (0.02%)
+Left parts with too small N-region (failed to extract k-mer): 702 (15.6%)
+Extracted k-mer diversity: 2917
+Dropped due to wildcard in k-mer: 0 (0%)
+Dropped due to too short NRegion parts in overlap: 94 (2.09%)
+Dropped overlaps with empty N region due to no complete NDN coverage: 1 (0.02%)
+Number of left-side alignments: 583 (12.96%)
+Number of right-side alignments: 2313 (51.41%)
+Complex overlaps: 0 (0%)
+Over-overlaps: 0 (0%)
+Partial alignments written to output: 3432 (76.28%)
+
+>>>>>>>>>>>>>>>>>>>>>>> mixcr extend <<<<<<<<<<<<<<<<<<<<<<<
+Running:
+mixcr extend --report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/C01_rnaseq.extend.report.txt --json-report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/C01_rnaseq.extend.report.json /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/C01_rnaseq.passembled.2.vdjca /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/C01_rnaseq.extended.vdjca
+Extending alignments: 0%
+====================== report: extend ======================
+Analysis time: 55ms
+Extended alignments count: 301 (6.69%)
+V extensions total: 34 (0.76%)
+V extensions with merged targets: 0 (0%)
+J extensions total: 267 (5.94%)
+J extensions with merged targets: 12 (0.27%)
+V+J extensions: 0 (0%)
+Mean V extension length: 2.764705882352941
+Mean J extension length: 5.348314606741573
+
+>>>>>>>>>>>>>>>>>>>>>> mixcr assemble <<<<<<<<<<<<<<<<<<<<<<
+Running:
+mixcr assemble --report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/C01_rnaseq.assemble.report.txt --json-report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/C01_rnaseq.assemble.report.json /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/C01_rnaseq.extended.vdjca /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/C01_rnaseq.clna
+Initialization: progress unknown
+Initialization: progress unknown
+===================== report: assemble =====================
+Analysis time: 389ms
+Final clonotype count: 348
+Reads used in clonotypes, percent of total: 1223 (0.01%)
+Average number of reads per clonotype: 3.51
+Reads dropped due to the lack of a clone sequence, percent of total: 3436 (0.02%)
+Reads dropped due to a too short clonal sequence, percent of total: 0 (0%)
+Reads dropped due to low quality, percent of total: 0 (0%)
+Reads dropped due to failed mapping, percent of total: 7 (0%)
+Reads dropped with low quality clones, percent of total: 0 (0%)
+Aligned reads processed: 1230
+Reads used in clonotypes before clustering, percent of total: 1223 (0.01%)
+Number of reads used as a core, percent of used: 1208 (98.77%)
+Mapped low quality reads, percent of used: 15 (1.23%)
+Reads clustered in PCR error correction, percent of used: 0 (0%)
+Reads pre-clustered due to the similar VJC-lists, percent of used: 0 (0%)
+Clonotypes dropped as low quality: 0
+Clonotypes eliminated by PCR error correction: 0
+Clonotypes pre-clustered due to the similar VJC-lists: 0
+Clones dropped in post filtering: 0 (0%)
+Reads dropped in post filtering: 0.0 (0%)
+Reads filtered by tag prefix: 0 (0%)
+TRA chains: 98 (28.16%)
+TRA non-functional: 16 (16.33%)
+TRB chains: 247 (70.98%)
+TRB non-functional: 8 (3.24%)
+TRG chains: 2 (0.57%)
+TRG non-functional: 2 (100%)
+IGL chains: 1 (0.29%)
+IGL non-functional: 0 (0%)
+
+>>>>>>>>>>>>>>>>>> mixcr assembleContigs <<<<<<<<<<<<<<<<<<
+Running:
+mixcr assembleContigs --report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/C01_rnaseq.assembleContigs.report.txt --json-report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/C01_rnaseq.assembleContigs.report.json /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/C01_rnaseq.clna /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/C01_rnaseq.contigs.clns
+Assembling contigs: 0%
+================= report: assembleContigs =================
+Analysis time: 280ms
+Initial clonotype count: 348
+Final clonotype count: 348 (100%)
+Canceled assemblies: 0 (0%)
+Clones filtered out after assemble: 0 (0%)
+Number of premature termination assembly events, percent of number of initial clonotypes: 0.0 (0%)
+Longest contig length: 254
+Clustered variants: 0 (0%)
+Reads in clustered variants: 0.0 (0%)
+Reads in divided (newly created) clones: 0.0 (0%)
+Clones with ambiguous letters in splitting region: 0 (0%)
+Reads in clones with ambiguous letters in splitting region: 0.0 (0%)
+Average number of ambiguous letters per clone with ambiguous letters in splitting region: NaN
+Clones combined after clustering: 0 (0%)
+
+>>>>>>>>>>>>>>>>>>>>>>>>> mixcr qc <<<<<<<<<<<<<<<<<<<<<<<<<
+Running:
+mixcr qc --print-to-stdout /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/C01_rnaseq.contigs.clns /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/C01_rnaseq.qc.txt /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/C01_rnaseq.qc.json
+
+  Alignments dropped due to low sequence quality: 0.0% [OK]
+
+>>>>>>>>>>>>>>>>>>>> mixcr exportClones <<<<<<<<<<<<<<<<<<<<
+Running:
+mixcr exportClones /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/C01_rnaseq.contigs.clns /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/C01_rnaseq.clones.tsv
+Exporting TRB
+Exporting clones: 0.4%
+Filtered 247 of 348 clones (29.02%).
+Filtered 857.0 of 1223.0 reads (29.93%).
+Exporting TRA
+Exporting clones: 1%
+Filtered 98 of 348 clones (71.84%).
+Filtered 355.0 of 1223.0 reads (70.97%).
+Exporting TRG
+Exporting clones: 100%
+Filtered 2 of 348 clones (99.43%).
+Filtered 9.0 of 1223.0 reads (99.26%).
+Exporting IGL
+Filtered 1 of 348 clones (99.71%).
+Filtered 2.0 of 1223.0 reads (99.84%).
+Analysis finished successfully.
+  Done: C01
+
+========================================
+Processing: E01 (24)
+========================================
+
+>>>>>>>>>>>>>>>>>>>>>>> mixcr align <<<<<<<<<<<<<<<<<<<<<<<
+Running:
+mixcr align --report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/E01_rnaseq.align.report.txt --json-report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/E01_rnaseq.align.report.json --preset rna-seq --save-output-file-names /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/E01_rnaseq.align.list.tsv --species hsa /home/lopez_cascales/LABMEMBERS/RENO/fastq/I25-1078-E01_S9_R1_001.fastq.gz /home/lopez_cascales/LABMEMBERS/RENO/fastq/I25-1078-E01_S9_R2_001.fastq.gz /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/E01_rnaseq.alignments.vdjca
+Alignment: 0%
+Alignment: 10.1%  ETA: 00:02:04
+Alignment: 20.6%  ETA: 00:01:38
+Alignment: 30.7%  ETA: 00:01:29
+Alignment: 41%  ETA: 00:01:13
+Alignment: 51.1%  ETA: 00:01:03
+Alignment: 61.6%  ETA: 00:00:51
+Alignment: 72.3%  ETA: 00:00:36
+Alignment: 82.6%  ETA: 00:00:23
+Alignment: 93%  ETA: 00:00:09
+====================== report: align ======================
+Analysis time: 2.21m
+Total sequencing reads: 23966622
+Successfully aligned reads: 2260 (0.01%)
+Coverage (percent of successfully aligned):
+  CDR3: 239 (10.58%)
+  FR3_TO_FR4: 0 (0%)
+  CDR2_TO_FR4: 0 (0%)
+  FR2_TO_FR4: 0 (0%)
+  CDR1_TO_FR4: 0 (0%)
+  VDJRegion: 0 (0%)
+Alignment failed: no hits (not TCR/IG?): 23404901 (97.66%)
+Alignment failed: no CDR3 parts: 5308 (0.02%)
+Alignment failed: low total score: 554153 (2.31%)
+Overlapped: 10958832 (45.73%)
+Overlapped and aligned: 542 (0%)
+Overlapped and not aligned: 10958290 (45.72%)
+Alignment-aided overlaps, percent of overlapped and aligned: 78 (14.39%)
+No CDR3 parts alignments, percent of successfully aligned: 65 (2.88%)
+Partial aligned reads, percent of successfully aligned: 1956 (86.55%)
+Realigned with forced non-floating bound: 26015736 (108.55%)
+Realigned with forced non-floating right bound in left read: 615 (0%)
+Realigned with forced non-floating left bound in right read: 615 (0%)
+TRA chains: 390 (17.26%)
+TRA non-functional: 1 (0.26%)
+TRB chains: 1545 (68.36%)
+TRB non-functional: 0 (0%)
+TRAD chains: 325 (14.38%)
+TRAD non-functional: 0 (0%)
+Trimming report:
+  R1 reads trimmed left: 64993 (0.27%)
+  R1 reads trimmed right: 4 (0%)
+  Average R1 nucleotides trimmed left: 0.008123923346393997
+  Average R1 nucleotides trimmed right: 2.5034817171981934E-7
+  R2 reads trimmed left: 1 (0%)
+  R2 reads trimmed right: 21 (0%)
+  Average R2 nucleotides trimmed left: 8.344939057327311E-8
+  Average R2 nucleotides trimmed right: 5.4659350825493886E-6
+
+>>>>>>>>>>>>>>>>>> mixcr assemblePartial <<<<<<<<<<<<<<<<<<
+Running:
+mixcr assemblePartial --report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/E01_rnaseq.assemblePartial.report.txt --json-report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/E01_rnaseq.assemblePartial.report.json /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/E01_rnaseq.alignments.vdjca /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/E01_rnaseq.passembled.1.vdjca
+Building index: 0%
+Searching for overlaps: 0%
+================= report: assemblePartial =================
+Analysis time: 273ms
+Total alignments analysed: 2260
+Number of output alignments: 2115 (93.58%)
+Alignments already with CDR3 (no overlapping is performed): 366 (16.19%)
+Successfully overlapped alignments: 145 (6.42%)
+Left parts with too small N-region (failed to extract k-mer): 465 (20.58%)
+Extracted k-mer diversity: 300
+Dropped due to wildcard in k-mer: 0 (0%)
+Dropped due to too short NRegion parts in overlap: 53 (2.35%)
+Dropped overlaps with empty N region due to no complete NDN coverage: 1 (0.04%)
+Number of left-side alignments: 483 (21.37%)
+Number of right-side alignments: 1007 (44.56%)
+Complex overlaps: 0 (0%)
+Over-overlaps: 3 (0.13%)
+Partial alignments written to output: 1604 (70.97%)
+
+>>>>>>>>>>>>>>>>>> mixcr assemblePartial <<<<<<<<<<<<<<<<<<
+Running:
+mixcr assemblePartial --report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/E01_rnaseq.assemblePartial.report.txt --json-report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/E01_rnaseq.assemblePartial.report.json /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/E01_rnaseq.passembled.1.vdjca /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/E01_rnaseq.passembled.2.vdjca
+Building index: 0%
+Searching for overlaps: 0%
+================= report: assemblePartial =================
+Analysis time: 40ms
+Total alignments analysed: 2115
+Number of output alignments: 2110 (99.76%)
+Alignments already with CDR3 (no overlapping is performed): 511 (24.16%)
+Successfully overlapped alignments: 5 (0.24%)
+Left parts with too small N-region (failed to extract k-mer): 457 (21.61%)
+Extracted k-mer diversity: 262
+Dropped due to wildcard in k-mer: 0 (0%)
+Dropped due to too short NRegion parts in overlap: 50 (2.36%)
+Dropped overlaps with empty N region due to no complete NDN coverage: 0 (0%)
+Number of left-side alignments: 338 (15.98%)
+Number of right-side alignments: 857 (40.52%)
+Complex overlaps: 0 (0%)
+Over-overlaps: 0 (0%)
+Partial alignments written to output: 1594 (75.37%)
+
+>>>>>>>>>>>>>>>>>>>>>>> mixcr extend <<<<<<<<<<<<<<<<<<<<<<<
+Running:
+mixcr extend --report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/E01_rnaseq.extend.report.txt --json-report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/E01_rnaseq.extend.report.json /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/E01_rnaseq.passembled.2.vdjca /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/E01_rnaseq.extended.vdjca
+Extending alignments: 0%
+====================== report: extend ======================
+Analysis time: 24ms
+Extended alignments count: 131 (6.21%)
+V extensions total: 3 (0.14%)
+V extensions with merged targets: 0 (0%)
+J extensions total: 128 (6.07%)
+J extensions with merged targets: 0 (0%)
+V+J extensions: 0 (0%)
+Mean V extension length: 1.0
+Mean J extension length: 3.2421875
+
+>>>>>>>>>>>>>>>>>>>>>> mixcr assemble <<<<<<<<<<<<<<<<<<<<<<
+Running:
+mixcr assemble --report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/E01_rnaseq.assemble.report.txt --json-report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/E01_rnaseq.assemble.report.json /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/E01_rnaseq.extended.vdjca /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/E01_rnaseq.clna
+Initialization: progress unknown
+Initialization: progress unknown
+===================== report: assemble =====================
+Analysis time: 161ms
+Final clonotype count: 10
+Reads used in clonotypes, percent of total: 665 (0%)
+Average number of reads per clonotype: 66.5
+Reads dropped due to the lack of a clone sequence, percent of total: 1594 (0.01%)
+Reads dropped due to a too short clonal sequence, percent of total: 0 (0%)
+Reads dropped due to low quality, percent of total: 0 (0%)
+Reads dropped due to failed mapping, percent of total: 0 (0%)
+Reads dropped with low quality clones, percent of total: 0 (0%)
+Aligned reads processed: 666
+Reads used in clonotypes before clustering, percent of total: 666 (0%)
+Number of reads used as a core, percent of used: 659 (98.95%)
+Mapped low quality reads, percent of used: 7 (1.05%)
+Reads clustered in PCR error correction, percent of used: 1 (0.15%)
+Reads pre-clustered due to the similar VJC-lists, percent of used: 0 (0%)
+Clonotypes dropped as low quality: 0
+Clonotypes eliminated by PCR error correction: 1
+Clonotypes pre-clustered due to the similar VJC-lists: 0
+Clones dropped in post filtering: 0 (0%)
+Reads dropped in post filtering: 0.0 (0%)
+Reads filtered by tag prefix: 0 (0%)
+TRA chains: 6 (60%)
+TRA non-functional: 1 (16.67%)
+TRB chains: 4 (40%)
+TRB non-functional: 0 (0%)
+
+>>>>>>>>>>>>>>>>>> mixcr assembleContigs <<<<<<<<<<<<<<<<<<
+Running:
+mixcr assembleContigs --report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/E01_rnaseq.assembleContigs.report.txt --json-report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/E01_rnaseq.assembleContigs.report.json /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/E01_rnaseq.clna /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/E01_rnaseq.contigs.clns
+Assembling contigs: 0%
+================= report: assembleContigs =================
+Analysis time: 108ms
+Initial clonotype count: 10
+Final clonotype count: 10 (100%)
+Canceled assemblies: 0 (0%)
+Clones filtered out after assemble: 0 (0%)
+Number of premature termination assembly events, percent of number of initial clonotypes: 0.0 (0%)
+Longest contig length: 350
+Clustered variants: 0 (0%)
+Reads in clustered variants: 0.0 (0%)
+Reads in divided (newly created) clones: 0.0 (0%)
+Clones with ambiguous letters in splitting region: 0 (0%)
+Reads in clones with ambiguous letters in splitting region: 0.0 (0%)
+Average number of ambiguous letters per clone with ambiguous letters in splitting region: NaN
+Clones combined after clustering: 0 (0%)
+
+>>>>>>>>>>>>>>>>>>>>>>>>> mixcr qc <<<<<<<<<<<<<<<<<<<<<<<<<
+Running:
+mixcr qc --print-to-stdout /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/E01_rnaseq.contigs.clns /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/E01_rnaseq.qc.txt /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/E01_rnaseq.qc.json
+
+  Alignments dropped due to low sequence quality: 0.0% [OK]
+
+>>>>>>>>>>>>>>>>>>>> mixcr exportClones <<<<<<<<<<<<<<<<<<<<
+Running:
+mixcr exportClones /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/E01_rnaseq.contigs.clns /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/E01_rnaseq.clones.tsv
+Exporting TRB
+Exporting clones: 25%
+Filtered 4 of 10 clones (60%).
+Filtered 495.0 of 665.0 reads (25.56%).
+Exporting TRA
+Exporting clones: 16.7%
+Filtered 6 of 10 clones (40%).
+Filtered 170.0 of 665.0 reads (74.44%).
+Analysis finished successfully.
+  Done: E01
+
+========================================
+Processing: F01 (27)
+========================================
+
+>>>>>>>>>>>>>>>>>>>>>>> mixcr align <<<<<<<<<<<<<<<<<<<<<<<
+Running:
+mixcr align --report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/F01_rnaseq.align.report.txt --json-report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/F01_rnaseq.align.report.json --preset rna-seq --save-output-file-names /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/F01_rnaseq.align.list.tsv --species hsa /home/lopez_cascales/LABMEMBERS/RENO/fastq/I25-1078-F01_S10_R1_001.fastq.gz /home/lopez_cascales/LABMEMBERS/RENO/fastq/I25-1078-F01_S10_R2_001.fastq.gz /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/F01_rnaseq.alignments.vdjca
+Alignment: 0%
+Alignment: 10%  ETA: 00:01:56
+Alignment: 20.6%  ETA: 00:01:30
+Alignment: 30.9%  ETA: 00:01:20
+Alignment: 41%  ETA: 00:01:10
+Alignment: 51.2%  ETA: 00:00:57
+Alignment: 61.8%  ETA: 00:00:46
+Alignment: 72.5%  ETA: 00:00:33
+Alignment: 83%  ETA: 00:00:20
+Alignment: 93.7%  ETA: 00:00:07
+====================== report: align ======================
+Analysis time: 2.03m
+Total sequencing reads: 21201912
+Successfully aligned reads: 4836 (0.02%)
+Coverage (percent of successfully aligned):
+  CDR3: 673 (13.92%)
+  FR3_TO_FR4: 0 (0%)
+  CDR2_TO_FR4: 0 (0%)
+  FR2_TO_FR4: 0 (0%)
+  CDR1_TO_FR4: 0 (0%)
+  VDJRegion: 0 (0%)
+Alignment failed: no hits (not TCR/IG?): 20632119 (97.31%)
+Alignment failed: no CDR3 parts: 10152 (0.05%)
+Alignment failed: low total score: 554805 (2.62%)
+Overlapped: 11439433 (53.95%)
+Overlapped and aligned: 1867 (0.01%)
+Overlapped and not aligned: 11437566 (53.95%)
+Alignment-aided overlaps, percent of overlapped and aligned: 230 (12.32%)
+No CDR3 parts alignments, percent of successfully aligned: 134 (2.77%)
+Partial aligned reads, percent of successfully aligned: 4029 (83.31%)
+V gene chimeras: 1 (0%)
+J gene chimeras: 6 (0%)
+Paired-end alignment conflicts eliminated: 5 (0%)
+Realigned with forced non-floating bound: 19525418 (92.09%)
+Realigned with forced non-floating right bound in left read: 679 (0%)
+Realigned with forced non-floating left bound in right read: 679 (0%)
+TRA chains: 1118 (23.12%)
+TRA non-functional: 47 (4.2%)
+TRB chains: 3223 (66.65%)
+TRB non-functional: 4 (0.12%)
+TRD chains: 9 (0.19%)
+TRD non-functional: 0 (0%)
+TRG chains: 69 (1.43%)
+TRG non-functional: 1 (1.45%)
+TRAD chains: 388 (8.02%)
+TRAD non-functional: 0 (0%)
+IGH chains: 25 (0.52%)
+IGH non-functional: 0 (0%)
+IGL chains: 4 (0.08%)
+IGL non-functional: 0 (0%)
+Trimming report:
+  R1 reads trimmed left: 59247 (0.28%)
+  R1 reads trimmed right: 8 (0%)
+  Average R1 nucleotides trimmed left: 0.00837160346670621
+  Average R1 nucleotides trimmed right: 3.7732446017132795E-7
+  R2 reads trimmed left: 1 (0%)
+  R2 reads trimmed right: 16 (0%)
+  Average R2 nucleotides trimmed left: 9.433111504283199E-8
+  Average R2 nucleotides trimmed right: 4.7165557521416E-6
+
+>>>>>>>>>>>>>>>>>> mixcr assemblePartial <<<<<<<<<<<<<<<<<<
+Running:
+mixcr assemblePartial --report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/F01_rnaseq.assemblePartial.report.txt --json-report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/F01_rnaseq.assemblePartial.report.json /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/F01_rnaseq.alignments.vdjca /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/F01_rnaseq.passembled.1.vdjca
+Building index: 0%
+Searching for overlaps: 0%
+================= report: assemblePartial =================
+Analysis time: 235ms
+Total alignments analysed: 4836
+Number of output alignments: 4651 (96.17%)
+Alignments already with CDR3 (no overlapping is performed): 1050 (21.71%)
+Successfully overlapped alignments: 185 (3.83%)
+Left parts with too small N-region (failed to extract k-mer): 731 (15.12%)
+Extracted k-mer diversity: 2356
+Dropped due to wildcard in k-mer: 0 (0%)
+Dropped due to too short NRegion parts in overlap: 151 (3.12%)
+Dropped overlaps with empty N region due to no complete NDN coverage: 1 (0.02%)
+Number of left-side alignments: 708 (14.64%)
+Number of right-side alignments: 2535 (52.42%)
+Complex overlaps: 0 (0%)
+Over-overlaps: 0 (0%)
+Partial alignments written to output: 3416 (70.64%)
+
+>>>>>>>>>>>>>>>>>> mixcr assemblePartial <<<<<<<<<<<<<<<<<<
+Running:
+mixcr assemblePartial --report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/F01_rnaseq.assemblePartial.report.txt --json-report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/F01_rnaseq.assemblePartial.report.json /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/F01_rnaseq.passembled.1.vdjca /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/F01_rnaseq.passembled.2.vdjca
+Building index: 0%
+Searching for overlaps: 0%
+================= report: assemblePartial =================
+Analysis time: 67ms
+Total alignments analysed: 4651
+Number of output alignments: 4650 (99.98%)
+Alignments already with CDR3 (no overlapping is performed): 1235 (26.55%)
+Successfully overlapped alignments: 1 (0.02%)
+Left parts with too small N-region (failed to extract k-mer): 722 (15.52%)
+Extracted k-mer diversity: 1716
+Dropped due to wildcard in k-mer: 0 (0%)
+Dropped due to too short NRegion parts in overlap: 113 (2.43%)
+Dropped overlaps with empty N region due to no complete NDN coverage: 0 (0%)
+Number of left-side alignments: 520 (11.18%)
+Number of right-side alignments: 2336 (50.23%)
+Complex overlaps: 0 (0%)
+Over-overlaps: 0 (0%)
+Partial alignments written to output: 3414 (73.4%)
+
+>>>>>>>>>>>>>>>>>>>>>>> mixcr extend <<<<<<<<<<<<<<<<<<<<<<<
+Running:
+mixcr extend --report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/F01_rnaseq.extend.report.txt --json-report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/F01_rnaseq.extend.report.json /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/F01_rnaseq.passembled.2.vdjca /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/F01_rnaseq.extended.vdjca
+Extending alignments: 0%
+====================== report: extend ======================
+Analysis time: 51ms
+Extended alignments count: 371 (7.98%)
+V extensions total: 58 (1.25%)
+V extensions with merged targets: 0 (0%)
+J extensions total: 316 (6.8%)
+J extensions with merged targets: 16 (0.34%)
+V+J extensions: 3 (0.06%)
+Mean V extension length: 3.586206896551724
+Mean J extension length: 6.006329113924051
+
+>>>>>>>>>>>>>>>>>>>>>> mixcr assemble <<<<<<<<<<<<<<<<<<<<<<
+Running:
+mixcr assemble --report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/F01_rnaseq.assemble.report.txt --json-report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/F01_rnaseq.assemble.report.json /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/F01_rnaseq.extended.vdjca /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/F01_rnaseq.clna
+Initialization: progress unknown
+Initialization: progress unknown
+===================== report: assemble =====================
+Analysis time: 290ms
+Final clonotype count: 209
+Reads used in clonotypes, percent of total: 1409 (0.01%)
+Average number of reads per clonotype: 6.74
+Reads dropped due to the lack of a clone sequence, percent of total: 3424 (0.02%)
+Reads dropped due to a too short clonal sequence, percent of total: 0 (0%)
+Reads dropped due to low quality, percent of total: 0 (0%)
+Reads dropped due to failed mapping, percent of total: 3 (0%)
+Reads dropped with low quality clones, percent of total: 0 (0%)
+Aligned reads processed: 1412
+Reads used in clonotypes before clustering, percent of total: 1409 (0.01%)
+Number of reads used as a core, percent of used: 1402 (99.5%)
+Mapped low quality reads, percent of used: 7 (0.5%)
+Reads clustered in PCR error correction, percent of used: 0 (0%)
+Reads pre-clustered due to the similar VJC-lists, percent of used: 0 (0%)
+Clonotypes dropped as low quality: 0
+Clonotypes eliminated by PCR error correction: 0
+Clonotypes pre-clustered due to the similar VJC-lists: 0
+Clones dropped in post filtering: 0 (0%)
+Reads dropped in post filtering: 0.0 (0%)
+Reads filtered by tag prefix: 0 (0%)
+TRA chains: 83 (39.71%)
+TRA non-functional: 23 (27.71%)
+TRB chains: 124 (59.33%)
+TRB non-functional: 4 (3.23%)
+TRG chains: 2 (0.96%)
+TRG non-functional: 1 (50%)
+
+>>>>>>>>>>>>>>>>>> mixcr assembleContigs <<<<<<<<<<<<<<<<<<
+Running:
+mixcr assembleContigs --report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/F01_rnaseq.assembleContigs.report.txt --json-report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/F01_rnaseq.assembleContigs.report.json /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/F01_rnaseq.clna /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/F01_rnaseq.contigs.clns
+Assembling contigs: 0%
+================= report: assembleContigs =================
+Analysis time: 274ms
+Initial clonotype count: 209
+Final clonotype count: 209 (100%)
+Canceled assemblies: 0 (0%)
+Clones filtered out after assemble: 0 (0%)
+Number of premature termination assembly events, percent of number of initial clonotypes: 0.0 (0%)
+Longest contig length: 318
+Clustered variants: 0 (0%)
+Reads in clustered variants: 0.0 (0%)
+Reads in divided (newly created) clones: 0.0 (0%)
+Clones with ambiguous letters in splitting region: 0 (0%)
+Reads in clones with ambiguous letters in splitting region: 0.0 (0%)
+Average number of ambiguous letters per clone with ambiguous letters in splitting region: NaN
+Clones combined after clustering: 0 (0%)
+
+>>>>>>>>>>>>>>>>>>>>>>>>> mixcr qc <<<<<<<<<<<<<<<<<<<<<<<<<
+Running:
+mixcr qc --print-to-stdout /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/F01_rnaseq.contigs.clns /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/F01_rnaseq.qc.txt /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/F01_rnaseq.qc.json
+
+  Alignments dropped due to low sequence quality: 0.0% [OK]
+
+>>>>>>>>>>>>>>>>>>>> mixcr exportClones <<<<<<<<<<<<<<<<<<<<
+Running:
+mixcr exportClones /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/F01_rnaseq.contigs.clns /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/F01_rnaseq.clones.tsv
+Exporting TRB
+Exporting clones: 0.8%
+Filtered 124 of 209 clones (40.67%).
+Filtered 859.0 of 1409.0 reads (39.03%).
+Exporting TRA
+Exporting clones: 1.2%
+Filtered 83 of 209 clones (60.29%).
+Filtered 525.0 of 1409.0 reads (62.74%).
+Exporting TRG
+Exporting clones: 100%
+Filtered 2 of 209 clones (99.04%).
+Filtered 25.0 of 1409.0 reads (98.23%).
+Analysis finished successfully.
+  Done: F01
+
+========================================
+Processing: D01 (30)
+========================================
+
+>>>>>>>>>>>>>>>>>>>>>>> mixcr align <<<<<<<<<<<<<<<<<<<<<<<
+Running:
+mixcr align --report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/D01_rnaseq.align.report.txt --json-report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/D01_rnaseq.align.report.json --preset rna-seq --save-output-file-names /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/D01_rnaseq.align.list.tsv --species hsa /home/lopez_cascales/LABMEMBERS/RENO/fastq/I25-1078-D01_S8_R1_001.fastq.gz /home/lopez_cascales/LABMEMBERS/RENO/fastq/I25-1078-D01_S8_R2_001.fastq.gz /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/D01_rnaseq.alignments.vdjca
+Alignment: 0%
+Alignment: 10.5%  ETA: 00:02:08
+Alignment: 20.6%  ETA: 00:01:42
+Alignment: 31.2%  ETA: 00:01:30
+Alignment: 41.8%  ETA: 00:01:16
+Alignment: 52.4%  ETA: 00:01:02
+Alignment: 62.6%  ETA: 00:00:51
+Alignment: 72.7%  ETA: 00:00:37
+Alignment: 82.8%  ETA: 00:00:23
+Alignment: 92.8%  ETA: 00:00:09
+====================== report: align ======================
+Analysis time: 2.28m
+Total sequencing reads: 24042301
+Successfully aligned reads: 4667 (0.02%)
+Coverage (percent of successfully aligned):
+  CDR3: 482 (10.33%)
+  FR3_TO_FR4: 0 (0%)
+  CDR2_TO_FR4: 0 (0%)
+  FR2_TO_FR4: 0 (0%)
+  CDR1_TO_FR4: 0 (0%)
+  VDJRegion: 0 (0%)
+Alignment failed: no hits (not TCR/IG?): 23459397 (97.58%)
+Alignment failed: no CDR3 parts: 8660 (0.04%)
+Alignment failed: low total score: 569577 (2.37%)
+Overlapped: 11007159 (45.78%)
+Overlapped and aligned: 1200 (0%)
+Overlapped and not aligned: 11005959 (45.78%)
+Alignment-aided overlaps, percent of overlapped and aligned: 169 (14.08%)
+No CDR3 parts alignments, percent of successfully aligned: 82 (1.76%)
+Partial aligned reads, percent of successfully aligned: 4103 (87.92%)
+J gene chimeras: 16 (0%)
+Paired-end alignment conflicts eliminated: 9 (0%)
+Realigned with forced non-floating bound: 26070622 (108.44%)
+Realigned with forced non-floating right bound in left read: 539 (0%)
+Realigned with forced non-floating left bound in right read: 539 (0%)
+TRA chains: 786 (16.84%)
+TRA non-functional: 0 (0%)
+TRB chains: 3780 (80.99%)
+TRB non-functional: 35 (0.93%)
+TRAD chains: 101 (2.16%)
+TRAD non-functional: 0 (0%)
+Trimming report:
+  R1 reads trimmed left: 64353 (0.27%)
+  R1 reads trimmed right: 3 (0%)
+  Average R1 nucleotides trimmed left: 0.008020322181308687
+  Average R1 nucleotides trimmed right: 1.2478006992758305E-7
+  R2 reads trimmed left: 0 (0%)
+  R2 reads trimmed right: 18 (0%)
+  Average R2 nucleotides trimmed left: 0.0
+  Average R2 nucleotides trimmed right: 4.242522377537824E-6
+
+>>>>>>>>>>>>>>>>>> mixcr assemblePartial <<<<<<<<<<<<<<<<<<
+Running:
+mixcr assemblePartial --report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/D01_rnaseq.assemblePartial.report.txt --json-report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/D01_rnaseq.assemblePartial.report.json /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/D01_rnaseq.alignments.vdjca /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/D01_rnaseq.passembled.1.vdjca
+Building index: 0%
+Searching for overlaps: 0%
+================= report: assemblePartial =================
+Analysis time: 411ms
+Total alignments analysed: 4667
+Number of output alignments: 4334 (92.86%)
+Alignments already with CDR3 (no overlapping is performed): 804 (17.23%)
+Successfully overlapped alignments: 333 (7.14%)
+Left parts with too small N-region (failed to extract k-mer): 506 (10.84%)
+Extracted k-mer diversity: 429
+Dropped due to wildcard in k-mer: 0 (0%)
+Dropped due to too short NRegion parts in overlap: 304 (6.51%)
+Dropped overlaps with empty N region due to no complete NDN coverage: 0 (0%)
+Number of left-side alignments: 918 (19.67%)
+Number of right-side alignments: 2597 (55.65%)
+Complex overlaps: 0 (0%)
+Over-overlaps: 0 (0%)
+Partial alignments written to output: 3197 (68.5%)
+
+>>>>>>>>>>>>>>>>>> mixcr assemblePartial <<<<<<<<<<<<<<<<<<
+Running:
+mixcr assemblePartial --report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/D01_rnaseq.assemblePartial.report.txt --json-report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/D01_rnaseq.assemblePartial.report.json /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/D01_rnaseq.passembled.1.vdjca /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/D01_rnaseq.passembled.2.vdjca
+Building index: 0%
+Searching for overlaps: 0%
+================= report: assemblePartial =================
+Analysis time: 108ms
+Total alignments analysed: 4334
+Number of output alignments: 4334 (100%)
+Alignments already with CDR3 (no overlapping is performed): 1137 (26.23%)
+Successfully overlapped alignments: 0 (0%)
+Left parts with too small N-region (failed to extract k-mer): 494 (11.4%)
+Extracted k-mer diversity: 335
+Dropped due to wildcard in k-mer: 0 (0%)
+Dropped due to too short NRegion parts in overlap: 221 (5.1%)
+Dropped overlaps with empty N region due to no complete NDN coverage: 0 (0%)
+Number of left-side alignments: 578 (13.34%)
+Number of right-side alignments: 2250 (51.92%)
+Complex overlaps: 0 (0%)
+Over-overlaps: 0 (0%)
+Partial alignments written to output: 3197 (73.77%)
+
+>>>>>>>>>>>>>>>>>>>>>>> mixcr extend <<<<<<<<<<<<<<<<<<<<<<<
+Running:
+mixcr extend --report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/D01_rnaseq.extend.report.txt --json-report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/D01_rnaseq.extend.report.json /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/D01_rnaseq.passembled.2.vdjca /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/D01_rnaseq.extended.vdjca
+Extending alignments: 0%
+====================== report: extend ======================
+Analysis time: 57ms
+Extended alignments count: 324 (7.48%)
+V extensions total: 43 (0.99%)
+V extensions with merged targets: 1 (0.02%)
+J extensions total: 281 (6.48%)
+J extensions with merged targets: 5 (0.12%)
+V+J extensions: 0 (0%)
+Mean V extension length: 3.2093023255813953
+Mean J extension length: 4.480427046263345
+
+>>>>>>>>>>>>>>>>>>>>>> mixcr assemble <<<<<<<<<<<<<<<<<<<<<<
+Running:
+mixcr assemble --report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/D01_rnaseq.assemble.report.txt --json-report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/D01_rnaseq.assemble.report.json /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/D01_rnaseq.extended.vdjca /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/D01_rnaseq.clna
+Initialization: progress unknown
+Initialization: progress unknown
+===================== report: assemble =====================
+Analysis time: 207ms
+Final clonotype count: 20
+Reads used in clonotypes, percent of total: 1463 (0.01%)
+Average number of reads per clonotype: 73.15
+Reads dropped due to the lack of a clone sequence, percent of total: 3196 (0.01%)
+Reads dropped due to a too short clonal sequence, percent of total: 0 (0%)
+Reads dropped due to low quality, percent of total: 0 (0%)
+Reads dropped due to failed mapping, percent of total: 1 (0%)
+Reads dropped with low quality clones, percent of total: 0 (0%)
+Aligned reads processed: 1471
+Reads used in clonotypes before clustering, percent of total: 1470 (0.01%)
+Number of reads used as a core, percent of used: 1454 (98.91%)
+Mapped low quality reads, percent of used: 16 (1.09%)
+Reads clustered in PCR error correction, percent of used: 7 (0.48%)
+Reads pre-clustered due to the similar VJC-lists, percent of used: 0 (0%)
+Clonotypes dropped as low quality: 0
+Clonotypes eliminated by PCR error correction: 5
+Clonotypes pre-clustered due to the similar VJC-lists: 0
+Clones dropped in post filtering: 0 (0%)
+Reads dropped in post filtering: 0.0 (0%)
+Reads filtered by tag prefix: 0 (0%)
+TRA chains: 5 (25%)
+TRA non-functional: 0 (0%)
+TRB chains: 15 (75%)
+TRB non-functional: 2 (13.33%)
+
+>>>>>>>>>>>>>>>>>> mixcr assembleContigs <<<<<<<<<<<<<<<<<<
+Running:
+mixcr assembleContigs --report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/D01_rnaseq.assembleContigs.report.txt --json-report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/D01_rnaseq.assembleContigs.report.json /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/D01_rnaseq.clna /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/D01_rnaseq.contigs.clns
+Assembling contigs: 0%
+================= report: assembleContigs =================
+Analysis time: 189ms
+Initial clonotype count: 20
+Final clonotype count: 20 (100%)
+Canceled assemblies: 0 (0%)
+Clones filtered out after assemble: 0 (0%)
+Number of premature termination assembly events, percent of number of initial clonotypes: 0.0 (0%)
+Longest contig length: 390
+Clustered variants: 0 (0%)
+Reads in clustered variants: 0.0 (0%)
+Reads in divided (newly created) clones: 0.0 (0%)
+Clones with ambiguous letters in splitting region: 0 (0%)
+Reads in clones with ambiguous letters in splitting region: 0.0 (0%)
+Average number of ambiguous letters per clone with ambiguous letters in splitting region: NaN
+Clones combined after clustering: 0 (0%)
+
+>>>>>>>>>>>>>>>>>>>>>>>>> mixcr qc <<<<<<<<<<<<<<<<<<<<<<<<<
+Running:
+mixcr qc --print-to-stdout /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/D01_rnaseq.contigs.clns /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/D01_rnaseq.qc.txt /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/D01_rnaseq.qc.json
+
+  Alignments dropped due to low sequence quality: 0.0% [OK]
+
+>>>>>>>>>>>>>>>>>>>> mixcr exportClones <<<<<<<<<<<<<<<<<<<<
+Running:
+mixcr exportClones /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/D01_rnaseq.contigs.clns /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/D01_rnaseq.clones.tsv
+Exporting TRB
+Exporting clones: 6.7%
+Filtered 15 of 20 clones (25%).
+Filtered 1157.0 of 1463.0 reads (20.92%).
+Exporting TRA
+Exporting clones: 20%
+Filtered 5 of 20 clones (75%).
+Filtered 306.0 of 1463.0 reads (79.08%).
+Analysis finished successfully.
+  Done: D01
+
+========================================
+Processing: G01 (46)
+========================================
+
+>>>>>>>>>>>>>>>>>>>>>>> mixcr align <<<<<<<<<<<<<<<<<<<<<<<
+Running:
+mixcr align --report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/G01_rnaseq.align.report.txt --json-report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/G01_rnaseq.align.report.json --preset rna-seq --save-output-file-names /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/G01_rnaseq.align.list.tsv --species hsa /home/lopez_cascales/LABMEMBERS/RENO/fastq/I25-1078-G01_S11_R1_001.fastq.gz /home/lopez_cascales/LABMEMBERS/RENO/fastq/I25-1078-G01_S11_R2_001.fastq.gz /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/G01_rnaseq.alignments.vdjca
+Alignment: 0%
+Alignment: 10.8%  ETA: 00:02:12
+Alignment: 21.5%  ETA: 00:01:42
+Alignment: 32.2%  ETA: 00:01:29
+Alignment: 42.9%  ETA: 00:01:14
+Alignment: 53.4%  ETA: 00:01:02
+Alignment: 63.5%  ETA: 00:00:50
+Alignment: 73.7%  ETA: 00:00:36
+Alignment: 84.5%  ETA: 00:00:21
+Alignment: 95.1%  ETA: 00:00:06
+====================== report: align ======================
+Analysis time: 2.29m
+Total sequencing reads: 21726191
+Successfully aligned reads: 4844 (0.02%)
+Coverage (percent of successfully aligned):
+  CDR3: 573 (11.83%)
+  FR3_TO_FR4: 0 (0%)
+  CDR2_TO_FR4: 0 (0%)
+  FR2_TO_FR4: 0 (0%)
+  CDR1_TO_FR4: 0 (0%)
+  VDJRegion: 0 (0%)
+Alignment failed: no hits (not TCR/IG?): 21074733 (97%)
+Alignment failed after alignment-aided overlap: 3 (0%)
+Alignment failed: no CDR3 parts: 10370 (0.05%)
+Alignment failed: low total score: 636241 (2.93%)
+Overlapped: 9665007 (44.49%)
+Overlapped and aligned: 1442 (0.01%)
+Overlapped and not aligned: 9663565 (44.48%)
+Alignment-aided overlaps, percent of overlapped and aligned: 212 (14.7%)
+No CDR3 parts alignments, percent of successfully aligned: 130 (2.68%)
+Partial aligned reads, percent of successfully aligned: 4141 (85.49%)
+V gene chimeras: 4 (0%)
+J gene chimeras: 6 (0%)
+Paired-end alignment conflicts eliminated: 9 (0%)
+Realigned with forced non-floating bound: 24122792 (111.03%)
+Realigned with forced non-floating right bound in left read: 878 (0%)
+Realigned with forced non-floating left bound in right read: 878 (0%)
+TRA chains: 1311 (27.06%)
+TRA non-functional: 25 (1.91%)
+TRB chains: 3067 (63.32%)
+TRB non-functional: 15 (0.49%)
+TRG chains: 6 (0.12%)
+TRG non-functional: 0 (0%)
+TRAD chains: 449 (9.27%)
+TRAD non-functional: 0 (0%)
+IGH chains: 9 (0.19%)
+IGH non-functional: 0 (0%)
+IGL chains: 2 (0.04%)
+IGL non-functional: 0 (0%)
+Trimming report:
+  R1 reads trimmed left: 59487 (0.27%)
+  R1 reads trimmed right: 6 (0%)
+  Average R1 nucleotides trimmed left: 0.00820166774746664
+  Average R1 nucleotides trimmed right: 3.221917730540066E-7
+  R2 reads trimmed left: 0 (0%)
+  R2 reads trimmed right: 23 (0%)
+  Average R2 nucleotides trimmed left: 0.0
+  Average R2 nucleotides trimmed right: 6.673972441832993E-6
+
+>>>>>>>>>>>>>>>>>> mixcr assemblePartial <<<<<<<<<<<<<<<<<<
+Running:
+mixcr assemblePartial --report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/G01_rnaseq.assemblePartial.report.txt --json-report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/G01_rnaseq.assemblePartial.report.json /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/G01_rnaseq.alignments.vdjca /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/G01_rnaseq.passembled.1.vdjca
+Building index: 0%
+Searching for overlaps: 0%
+================= report: assemblePartial =================
+Analysis time: 225ms
+Total alignments analysed: 4844
+Number of output alignments: 4692 (96.86%)
+Alignments already with CDR3 (no overlapping is performed): 981 (20.25%)
+Successfully overlapped alignments: 152 (3.14%)
+Left parts with too small N-region (failed to extract k-mer): 822 (16.97%)
+Extracted k-mer diversity: 4020
+Dropped due to wildcard in k-mer: 0 (0%)
+Dropped due to too short NRegion parts in overlap: 57 (1.18%)
+Dropped overlaps with empty N region due to no complete NDN coverage: 7 (0.14%)
+Number of left-side alignments: 790 (16.31%)
+Number of right-side alignments: 2451 (50.6%)
+Complex overlaps: 0 (0%)
+Over-overlaps: 1 (0.02%)
+Partial alignments written to output: 3559 (73.47%)
+
+>>>>>>>>>>>>>>>>>> mixcr assemblePartial <<<<<<<<<<<<<<<<<<
+Running:
+mixcr assemblePartial --report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/G01_rnaseq.assemblePartial.report.txt --json-report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/G01_rnaseq.assemblePartial.report.json /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/G01_rnaseq.passembled.1.vdjca /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/G01_rnaseq.passembled.2.vdjca
+Building index: 0%
+Searching for overlaps: 0.1%
+================= report: assemblePartial =================
+Analysis time: 59ms
+Total alignments analysed: 4692
+Number of output alignments: 4691 (99.98%)
+Alignments already with CDR3 (no overlapping is performed): 1132 (24.13%)
+Successfully overlapped alignments: 1 (0.02%)
+Left parts with too small N-region (failed to extract k-mer): 813 (17.33%)
+Extracted k-mer diversity: 3249
+Dropped due to wildcard in k-mer: 0 (0%)
+Dropped due to too short NRegion parts in overlap: 47 (1%)
+Dropped overlaps with empty N region due to no complete NDN coverage: 7 (0.15%)
+Number of left-side alignments: 636 (13.55%)
+Number of right-side alignments: 2291 (48.83%)
+Complex overlaps: 0 (0%)
+Over-overlaps: 1 (0.02%)
+Partial alignments written to output: 3558 (75.83%)
+
+>>>>>>>>>>>>>>>>>>>>>>> mixcr extend <<<<<<<<<<<<<<<<<<<<<<<
+Running:
+mixcr extend --report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/G01_rnaseq.extend.report.txt --json-report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/G01_rnaseq.extend.report.json /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/G01_rnaseq.passembled.2.vdjca /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/G01_rnaseq.extended.vdjca
+Extending alignments: 0%
+====================== report: extend ======================
+Analysis time: 59ms
+Extended alignments count: 418 (8.91%)
+V extensions total: 69 (1.47%)
+V extensions with merged targets: 0 (0%)
+J extensions total: 349 (7.44%)
+J extensions with merged targets: 18 (0.38%)
+V+J extensions: 0 (0%)
+Mean V extension length: 3.652173913043478
+Mean J extension length: 5.6189111747851
+
+>>>>>>>>>>>>>>>>>>>>>> mixcr assemble <<<<<<<<<<<<<<<<<<<<<<
+Running:
+mixcr assemble --report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/G01_rnaseq.assemble.report.txt --json-report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/G01_rnaseq.assemble.report.json /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/G01_rnaseq.extended.vdjca /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/G01_rnaseq.clna
+Initialization: progress unknown
+Initialization: progress unknown
+===================== report: assemble =====================
+Analysis time: 417ms
+Final clonotype count: 429
+Reads used in clonotypes, percent of total: 1266 (0.01%)
+Average number of reads per clonotype: 2.95
+Reads dropped due to the lack of a clone sequence, percent of total: 3556 (0.02%)
+Reads dropped due to a too short clonal sequence, percent of total: 0 (0%)
+Reads dropped due to low quality, percent of total: 0 (0%)
+Reads dropped due to failed mapping, percent of total: 22 (0%)
+Reads dropped with low quality clones, percent of total: 0 (0%)
+Aligned reads processed: 1288
+Reads used in clonotypes before clustering, percent of total: 1266 (0.01%)
+Number of reads used as a core, percent of used: 1236 (97.63%)
+Mapped low quality reads, percent of used: 30 (2.37%)
+Reads clustered in PCR error correction, percent of used: 0 (0%)
+Reads pre-clustered due to the similar VJC-lists, percent of used: 0 (0%)
+Clonotypes dropped as low quality: 0
+Clonotypes eliminated by PCR error correction: 0
+Clonotypes pre-clustered due to the similar VJC-lists: 0
+Clones dropped in post filtering: 0 (0%)
+Reads dropped in post filtering: 0.0 (0%)
+Reads filtered by tag prefix: 0 (0%)
+TRA chains: 189 (44.06%)
+TRA non-functional: 21 (11.11%)
+TRB chains: 240 (55.94%)
+TRB non-functional: 9 (3.75%)
+
+>>>>>>>>>>>>>>>>>> mixcr assembleContigs <<<<<<<<<<<<<<<<<<
+Running:
+mixcr assembleContigs --report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/G01_rnaseq.assembleContigs.report.txt --json-report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/G01_rnaseq.assembleContigs.report.json /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/G01_rnaseq.clna /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/G01_rnaseq.contigs.clns
+Assembling contigs: 0%
+================= report: assembleContigs =================
+Analysis time: 285ms
+Initial clonotype count: 429
+Final clonotype count: 429 (100%)
+Canceled assemblies: 0 (0%)
+Clones filtered out after assemble: 0 (0%)
+Number of premature termination assembly events, percent of number of initial clonotypes: 0.0 (0%)
+Longest contig length: 277
+Clustered variants: 0 (0%)
+Reads in clustered variants: 0.0 (0%)
+Reads in divided (newly created) clones: 0.0 (0%)
+Clones with ambiguous letters in splitting region: 0 (0%)
+Reads in clones with ambiguous letters in splitting region: 0.0 (0%)
+Average number of ambiguous letters per clone with ambiguous letters in splitting region: NaN
+Clones combined after clustering: 0 (0%)
+
+>>>>>>>>>>>>>>>>>>>>>>>>> mixcr qc <<<<<<<<<<<<<<<<<<<<<<<<<
+Running:
+mixcr qc --print-to-stdout /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/G01_rnaseq.contigs.clns /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/G01_rnaseq.qc.txt /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/G01_rnaseq.qc.json
+
+  Alignments dropped due to low sequence quality: 0.0% [OK]
+
+>>>>>>>>>>>>>>>>>>>> mixcr exportClones <<<<<<<<<<<<<<<<<<<<
+Running:
+mixcr exportClones /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/G01_rnaseq.contigs.clns /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/G01_rnaseq.clones.tsv
+Exporting TRB
+Exporting clones: 0.4%
+Filtered 240 of 429 clones (44.06%).
+Filtered 731.0 of 1266.0 reads (42.26%).
+Exporting TRA
+Exporting clones: 1.1%
+Filtered 189 of 429 clones (55.94%).
+Filtered 535.0 of 1266.0 reads (57.74%).
+Analysis finished successfully.
+  Done: G01
+
+========================================
+Processing: H01 (122)
+========================================
+
+>>>>>>>>>>>>>>>>>>>>>>> mixcr align <<<<<<<<<<<<<<<<<<<<<<<
+Running:
+mixcr align --report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/H01_rnaseq.align.report.txt --json-report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/H01_rnaseq.align.report.json --preset rna-seq --save-output-file-names /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/H01_rnaseq.align.list.tsv --species hsa /home/lopez_cascales/LABMEMBERS/RENO/fastq/I25-1078-H01_S12_R1_001.fastq.gz /home/lopez_cascales/LABMEMBERS/RENO/fastq/I25-1078-H01_S12_R2_001.fastq.gz /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/H01_rnaseq.alignments.vdjca
+Alignment: 0%
+Alignment: 10.7%  ETA: 00:02:14
+Alignment: 21.5%  ETA: 00:01:49
+Alignment: 32%  ETA: 00:01:37
+Alignment: 42.1%  ETA: 00:01:20
+Alignment: 52.6%  ETA: 00:01:07
+Alignment: 62.8%  ETA: 00:00:54
+Alignment: 73.2%  ETA: 00:00:38
+Alignment: 83.4%  ETA: 00:00:24
+Alignment: 93.6%  ETA: 00:00:09
+====================== report: align ======================
+Analysis time: 2.42m
+Total sequencing reads: 23679418
+Successfully aligned reads: 5961 (0.03%)
+Coverage (percent of successfully aligned):
+  CDR3: 747 (12.53%)
+  FR3_TO_FR4: 0 (0%)
+  CDR2_TO_FR4: 0 (0%)
+  FR2_TO_FR4: 0 (0%)
+  CDR1_TO_FR4: 0 (0%)
+  VDJRegion: 0 (0%)
+Alignment failed: no hits (not TCR/IG?): 23016626 (97.2%)
+Alignment failed after alignment-aided overlap: 2 (0%)
+Alignment failed: no CDR3 parts: 12226 (0.05%)
+Alignment failed: low total score: 644603 (2.72%)
+Overlapped: 12733095 (53.77%)
+Overlapped and aligned: 2190 (0.01%)
+Overlapped and not aligned: 12730905 (53.76%)
+Alignment-aided overlaps, percent of overlapped and aligned: 294 (13.42%)
+No CDR3 parts alignments, percent of successfully aligned: 116 (1.95%)
+Partial aligned reads, percent of successfully aligned: 5098 (85.52%)
+J gene chimeras: 2 (0%)
+Paired-end alignment conflicts eliminated: 9 (0%)
+Realigned with forced non-floating bound: 21893234 (92.46%)
+Realigned with forced non-floating right bound in left read: 1083 (0%)
+Realigned with forced non-floating left bound in right read: 1083 (0%)
+TRA chains: 1724 (28.92%)
+TRA non-functional: 34 (1.97%)
+TRB chains: 3791 (63.6%)
+TRB non-functional: 30 (0.79%)
+TRG chains: 6 (0.1%)
+TRG non-functional: 0 (0%)
+TRAD chains: 439 (7.36%)
+TRAD non-functional: 0 (0%)
+IGH chains: 1 (0.02%)
+IGH non-functional: 0 (0%)
+Trimming report:
+  R1 reads trimmed left: 65361 (0.28%)
+  R1 reads trimmed right: 3 (0%)
+  Average R1 nucleotides trimmed left: 0.00826933330878318
+  Average R1 nucleotides trimmed right: 1.2669230299494691E-7
+  R2 reads trimmed left: 1 (0%)
+  R2 reads trimmed right: 8 (0%)
+  Average R2 nucleotides trimmed left: 8.446153532996461E-8
+  Average R2 nucleotides trimmed right: 2.9983845042137438E-6
+
+>>>>>>>>>>>>>>>>>> mixcr assemblePartial <<<<<<<<<<<<<<<<<<
+Running:
+mixcr assemblePartial --report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/H01_rnaseq.assemblePartial.report.txt --json-report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/H01_rnaseq.assemblePartial.report.json /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/H01_rnaseq.alignments.vdjca /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/H01_rnaseq.passembled.1.vdjca
+Building index: 0%
+Searching for overlaps: 0%
+================= report: assemblePartial =================
+Analysis time: 347ms
+Total alignments analysed: 5961
+Number of output alignments: 5619 (94.26%)
+Alignments already with CDR3 (no overlapping is performed): 1232 (20.67%)
+Successfully overlapped alignments: 342 (5.74%)
+Left parts with too small N-region (failed to extract k-mer): 942 (15.8%)
+Extracted k-mer diversity: 1415
+Dropped due to wildcard in k-mer: 0 (0%)
+Dropped due to too short NRegion parts in overlap: 237 (3.98%)
+Dropped overlaps with empty N region due to no complete NDN coverage: 9 (0.15%)
+Number of left-side alignments: 947 (15.89%)
+Number of right-side alignments: 3086 (51.77%)
+Complex overlaps: 0 (0%)
+Over-overlaps: 0 (0%)
+Partial alignments written to output: 4045 (67.86%)
+
+>>>>>>>>>>>>>>>>>> mixcr assemblePartial <<<<<<<<<<<<<<<<<<
+Running:
+mixcr assemblePartial --report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/H01_rnaseq.assemblePartial.report.txt --json-report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/H01_rnaseq.assemblePartial.report.json /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/H01_rnaseq.passembled.1.vdjca /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/H01_rnaseq.passembled.2.vdjca
+Building index: 0%
+Searching for overlaps: 0.1%
+================= report: assemblePartial =================
+Analysis time: 104ms
+Total alignments analysed: 5619
+Number of output alignments: 5619 (100%)
+Alignments already with CDR3 (no overlapping is performed): 1574 (28.01%)
+Successfully overlapped alignments: 0 (0%)
+Left parts with too small N-region (failed to extract k-mer): 926 (16.48%)
+Extracted k-mer diversity: 969
+Dropped due to wildcard in k-mer: 0 (0%)
+Dropped due to too short NRegion parts in overlap: 173 (3.08%)
+Dropped overlaps with empty N region due to no complete NDN coverage: 4 (0.07%)
+Number of left-side alignments: 602 (10.71%)
+Number of right-side alignments: 2726 (48.51%)
+Complex overlaps: 0 (0%)
+Over-overlaps: 0 (0%)
+Partial alignments written to output: 4045 (71.99%)
+
+>>>>>>>>>>>>>>>>>>>>>>> mixcr extend <<<<<<<<<<<<<<<<<<<<<<<
+Running:
+mixcr extend --report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/H01_rnaseq.extend.report.txt --json-report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/H01_rnaseq.extend.report.json /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/H01_rnaseq.passembled.2.vdjca /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/H01_rnaseq.extended.vdjca
+Extending alignments: 0%
+====================== report: extend ======================
+Analysis time: 76ms
+Extended alignments count: 484 (8.61%)
+V extensions total: 82 (1.46%)
+V extensions with merged targets: 0 (0%)
+J extensions total: 402 (7.15%)
+J extensions with merged targets: 12 (0.21%)
+V+J extensions: 0 (0%)
+Mean V extension length: 3.0365853658536586
+Mean J extension length: 5.977611940298507
+
+>>>>>>>>>>>>>>>>>>>>>> mixcr assemble <<<<<<<<<<<<<<<<<<<<<<
+Running:
+mixcr assemble --report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/H01_rnaseq.assemble.report.txt --json-report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/H01_rnaseq.assemble.report.json /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/H01_rnaseq.extended.vdjca /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/H01_rnaseq.clna
+Initialization: progress unknown
+Initialization: progress unknown
+===================== report: assemble =====================
+Analysis time: 279ms
+Final clonotype count: 93
+Reads used in clonotypes, percent of total: 1910 (0.01%)
+Average number of reads per clonotype: 20.54
+Reads dropped due to the lack of a clone sequence, percent of total: 4046 (0.02%)
+Reads dropped due to a too short clonal sequence, percent of total: 0 (0%)
+Reads dropped due to low quality, percent of total: 0 (0%)
+Reads dropped due to failed mapping, percent of total: 2 (0%)
+Reads dropped with low quality clones, percent of total: 1 (0%)
+Aligned reads processed: 1915
+Reads used in clonotypes before clustering, percent of total: 1912 (0.01%)
+Number of reads used as a core, percent of used: 1879 (98.27%)
+Mapped low quality reads, percent of used: 33 (1.73%)
+Reads clustered in PCR error correction, percent of used: 2 (0.1%)
+Reads pre-clustered due to the similar VJC-lists, percent of used: 0 (0%)
+Clonotypes dropped as low quality: 1
+Clonotypes eliminated by PCR error correction: 2
+Clonotypes pre-clustered due to the similar VJC-lists: 0
+Clones dropped in post filtering: 0 (0%)
+Reads dropped in post filtering: 0.0 (0%)
+Reads filtered by tag prefix: 0 (0%)
+TRA chains: 35 (37.63%)
+TRA non-functional: 5 (14.29%)
+TRB chains: 58 (62.37%)
+TRB non-functional: 5 (8.62%)
+
+>>>>>>>>>>>>>>>>>> mixcr assembleContigs <<<<<<<<<<<<<<<<<<
+Running:
+mixcr assembleContigs --report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/H01_rnaseq.assembleContigs.report.txt --json-report /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/H01_rnaseq.assembleContigs.report.json /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/H01_rnaseq.clna /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/H01_rnaseq.contigs.clns
+Assembling contigs: 0%
+================= report: assembleContigs =================
+Analysis time: 244ms
+Initial clonotype count: 93
+Final clonotype count: 93 (100%)
+Canceled assemblies: 0 (0%)
+Clones filtered out after assemble: 0 (0%)
+Number of premature termination assembly events, percent of number of initial clonotypes: 0.0 (0%)
+Longest contig length: 388
+Clustered variants: 0 (0%)
+Reads in clustered variants: 0.0 (0%)
+Reads in divided (newly created) clones: 0.0 (0%)
+Clones with ambiguous letters in splitting region: 0 (0%)
+Reads in clones with ambiguous letters in splitting region: 0.0 (0%)
+Average number of ambiguous letters per clone with ambiguous letters in splitting region: NaN
+Clones combined after clustering: 0 (0%)
+
+>>>>>>>>>>>>>>>>>>>>>>>>> mixcr qc <<<<<<<<<<<<<<<<<<<<<<<<<
+Running:
+mixcr qc --print-to-stdout /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/H01_rnaseq.contigs.clns /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/H01_rnaseq.qc.txt /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/H01_rnaseq.qc.json
+
+  Alignments dropped due to low sequence quality: 0.0% [OK]
+
+>>>>>>>>>>>>>>>>>>>> mixcr exportClones <<<<<<<<<<<<<<<<<<<<
+Running:
+mixcr exportClones /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/H01_rnaseq.contigs.clns /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output/H01_rnaseq.clones.tsv
+Exporting TRB
+Exporting clones: 1.7%
+Filtered 58 of 93 clones (37.63%).
+Filtered 1150.0 of 1910.0 reads (39.79%).
+Exporting TRA
+Exporting clones: 2.9%
+Filtered 35 of 93 clones (62.37%).
+Filtered 760.0 of 1910.0 reads (60.21%).
+Analysis finished successfully.
+  Done: H01
+
+========================================
+All samples processed.
+Output in: /home/lopez_cascales/LABMEMBERS/RENO/mixcr_rnaseq_output
+========================================
+
+=== Alignment summary ===
+
+Next step: check alignment rates above.
+  If > 0% aligned → run Figure6C_mixcr_rnaseq_analysis.R
+  If still 0%     → bulk RNA-seq truly has no recoverable TCR reads
+
+
+##################################################################################################################
+Output directory files if succesful: 
+ls
+##################################################################################################################
+C01_mixcr.log                           F01_mixcr.log
+C01_rnaseq.alignments.vdjca             F01_rnaseq.alignments.vdjca
+C01_rnaseq.align.report.json            F01_rnaseq.align.report.json
+C01_rnaseq.align.report.txt             F01_rnaseq.align.report.txt
+C01_rnaseq.assembleContigs.report.json  F01_rnaseq.assembleContigs.report.json
+C01_rnaseq.assembleContigs.report.txt   F01_rnaseq.assembleContigs.report.txt
+C01_rnaseq.assemblePartial.report.json  F01_rnaseq.assemblePartial.report.json
+C01_rnaseq.assemblePartial.report.txt   F01_rnaseq.assemblePartial.report.txt
+C01_rnaseq.assemble.report.json         F01_rnaseq.assemble.report.json
+C01_rnaseq.assemble.report.txt          F01_rnaseq.assemble.report.txt
+C01_rnaseq.clna                         F01_rnaseq.clna
+C01_rnaseq.clones_IGL.tsv               F01_rnaseq.clones_TRA.tsv
+C01_rnaseq.clones_TRA.tsv               F01_rnaseq.clones_TRB.tsv
+C01_rnaseq.clones_TRB.tsv               F01_rnaseq.clones_TRG.tsv
+C01_rnaseq.clones_TRG.tsv               F01_rnaseq.contigs.clns
+C01_rnaseq.contigs.clns                 F01_rnaseq.extended.vdjca
+C01_rnaseq.extended.vdjca               F01_rnaseq.extend.report.json
+C01_rnaseq.extend.report.json           F01_rnaseq.extend.report.txt
+C01_rnaseq.extend.report.txt            F01_rnaseq.passembled.1.vdjca
+C01_rnaseq.passembled.1.vdjca           F01_rnaseq.passembled.2.vdjca
+C01_rnaseq.passembled.2.vdjca           F01_rnaseq.qc.json
+C01_rnaseq.qc.json                      F01_rnaseq.qc.txt
+C01_rnaseq.qc.txt                       G01_mixcr.log
+D01_mixcr.log                           G01_rnaseq.alignments.vdjca
+D01_rnaseq.alignments.vdjca             G01_rnaseq.align.report.json
+D01_rnaseq.align.report.json            G01_rnaseq.align.report.txt
+D01_rnaseq.align.report.txt             G01_rnaseq.assembleContigs.report.json
+D01_rnaseq.assembleContigs.report.json  G01_rnaseq.assembleContigs.report.txt
+D01_rnaseq.assembleContigs.report.txt   G01_rnaseq.assemblePartial.report.json
+D01_rnaseq.assemblePartial.report.json  G01_rnaseq.assemblePartial.report.txt
+D01_rnaseq.assemblePartial.report.txt   G01_rnaseq.assemble.report.json
+D01_rnaseq.assemble.report.json         G01_rnaseq.assemble.report.txt
+D01_rnaseq.assemble.report.txt          G01_rnaseq.clna
+D01_rnaseq.clna                         G01_rnaseq.clones_TRA.tsv
+D01_rnaseq.clones_TRA.tsv               G01_rnaseq.clones_TRB.tsv
+D01_rnaseq.clones_TRB.tsv               G01_rnaseq.contigs.clns
+D01_rnaseq.contigs.clns                 G01_rnaseq.extended.vdjca
+D01_rnaseq.extended.vdjca               G01_rnaseq.extend.report.json
+D01_rnaseq.extend.report.json           G01_rnaseq.extend.report.txt
+D01_rnaseq.extend.report.txt            G01_rnaseq.passembled.1.vdjca
+D01_rnaseq.passembled.1.vdjca           G01_rnaseq.passembled.2.vdjca
+D01_rnaseq.passembled.2.vdjca           G01_rnaseq.qc.json
+D01_rnaseq.qc.json                      G01_rnaseq.qc.txt
+D01_rnaseq.qc.txt                       H01_mixcr.log
+E01_mixcr.log                           H01_rnaseq.alignments.vdjca
+E01_rnaseq.alignments.vdjca             H01_rnaseq.align.report.json
+E01_rnaseq.align.report.json            H01_rnaseq.align.report.txt
+E01_rnaseq.align.report.txt             H01_rnaseq.assembleContigs.report.json
+E01_rnaseq.assembleContigs.report.json  H01_rnaseq.assembleContigs.report.txt
+E01_rnaseq.assembleContigs.report.txt   H01_rnaseq.assemblePartial.report.json
+E01_rnaseq.assemblePartial.report.json  H01_rnaseq.assemblePartial.report.txt
+E01_rnaseq.assemblePartial.report.txt   H01_rnaseq.assemble.report.json
+E01_rnaseq.assemble.report.json         H01_rnaseq.assemble.report.txt
+E01_rnaseq.assemble.report.txt          H01_rnaseq.clna
+E01_rnaseq.clna                         H01_rnaseq.clones_TRA.tsv
+E01_rnaseq.clones_TRA.tsv               H01_rnaseq.clones_TRB.tsv
+E01_rnaseq.clones_TRB.tsv               H01_rnaseq.contigs.clns
+E01_rnaseq.contigs.clns                 H01_rnaseq.extended.vdjca
+E01_rnaseq.extended.vdjca               H01_rnaseq.extend.report.json
+E01_rnaseq.extend.report.json           H01_rnaseq.extend.report.txt
+E01_rnaseq.extend.report.txt            H01_rnaseq.passembled.1.vdjca
+E01_rnaseq.passembled.1.vdjca           H01_rnaseq.passembled.2.vdjca
+E01_rnaseq.passembled.2.vdjca           H01_rnaseq.qc.json
+E01_rnaseq.qc.json                      H01_rnaseq.qc.txt
+E01_rnaseq.qc.txt
+
+####################################################################################################
+
+Figures> 
+
+################################################################################
+# Figure 6C — TCR clonotype analysis from MiXCR rna-seq output
+# Real clonotypes detected with preset rna-seq (not vergani)
+#
+# 4-1BB+ : C01, E01, F01
+# 4-1BB- : D01, G01, H01
+#
+# Input files: mixcr_rnaseq_output/*_rnaseq.clones.tsv
+# Run from: ~/LABMEMBERS/RENO/
+################################################################################
+
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(ggpubr)
+library(readr)
+library(patchwork)
+library(vegan)
+
+OUTDIR  <- "mixcr_rnaseq_output"
+
+sample_meta <- tibble(
+  Sample = c("C01", "E01", "F01", "D01", "G01", "H01"),
+  Group  = c("CELL+", "CELL+", "CELL+", "CELL-", "CELL-", "CELL-")
+) %>% mutate(Group = factor(Group, levels = c("CELL-", "CELL+")))
+
+group_cols <- c("CELL+" = "#C0392B", "CELL-" = "#2980B9")
+
+####################################################################################
+# Load clonotype files 
+# MiXCR exports separate files per chain: clones_TRA.tsv and clones_TRB.tsv
+# We load both chains and combine
+
+load_clones <- function(sample_id, chain, outdir) {
+  f <- file.path(outdir, paste0(sample_id, "_rnaseq.clones_", chain, ".tsv"))
+  if (!file.exists(f)) {
+    message("  Not found: ", f)
+    return(NULL)
+  }
+  df <- read_tsv(f, show_col_types = FALSE)
+  if (nrow(df) == 0) return(NULL)
+  df %>%
+    mutate(across(everything(), as.character)) %>%  # fuerza todo a character
+    mutate(Sample = sample_id, Chain = chain)
+}
+
+clones_list <- list()
+for (s in sample_meta$Sample) {
+  for (ch in c("TRA", "TRB")) {
+    cl <- load_clones(s, ch, OUTDIR)
+    if (!is.null(cl)) clones_list[[paste(s, ch)]] <- cl
+  }
+}
+
+clones_df <- bind_rows(clones_list) %>%
+  left_join(sample_meta, by = "Sample")
+
+# Look for the correct columns 
+count_col <- colnames(clones_df)[grep("readCount|Read count|reads", 
+                                      colnames(clones_df), ignore.case = TRUE)[1]]
+freq_col  <- colnames(clones_df)[grep("readFraction|Read fraction|frequency", 
+                                      colnames(clones_df), ignore.case = TRUE)[1]]
+
+message("count col: ", count_col)
+message("freq col:  ", freq_col)
+
+clones_df <- clones_df %>%
+  rename(ReadCount = all_of(count_col),
+         Frequency = all_of(freq_col)) %>%
+  mutate(ReadCount = as.numeric(ReadCount),
+         Frequency = as.numeric(Frequency))
+
+message("Total clonotypes loaded: ", nrow(clones_df))
+message("Per sample:")
+print(clones_df %>% group_by(Sample, Group, Chain) %>% summarise(N = n(), .groups = "drop"))
+
+# Total clonotypes loaded: 1104
+# Per sample:
+# A tibble: 12 × 4
+#   Sample Group  Chain     N
+# <chr>  <fct>  <chr> <int>
+# 1 C01    CELL+ TRA      98
+# 2 C01    CELL+ TRB     247
+# 3 D01    CELL- TRA       5
+# 4 D01    CELL- TRB      15
+# 5 E01    CELL+ TRA       6
+# 6 E01    CELL+ TRB       4
+# 7 F01    CELL+ TRA      83
+# 8 F01    CELL+ TRB     124
+# 9 G01    CELL- TRA     189
+# 10 G01    CELL- TRB     240
+# 11 H01    CELL- TRA      35
+# 12 H01    CELL- TRB      58
+
+# Caution: E01 it has only 10 clonotypes, compared to 209–348 in the other CELL+ samples. 
+# This may indicate lower quality or depth in that sample. 
+# The script includes it, but visually it will appear as an outlier on the clonotype count plot. 
+
+WORKDIR=$(pwd)
+
+# Reads por sample (fastq está aquí mismo)
+echo "=== Total reads per sample ==="
+for s in C01 E01 F01; do
+    f=$(ls "$WORKDIR/fastq"/I25-1078-${s}_*_R1_*.fastq.gz 2>/dev/null | head -1)
+    if [ -f "$f" ]; then
+        echo -n "$s: "
+        zcat "$f" | wc -l | awk '{print $1/4, "reads"}'
+    else
+        echo "$s: file not found"
+    fi
+done
+
+# MiXCR report para E01
+echo ""
+echo "=== MiXCR E01 clonotype count ==="
+grep "Final clonotype count" "$WORKDIR/mixcr_rnaseq_output/E01_rnaseq.assemble.report.txt"
+grep "Total sequencing reads" "$WORKDIR/mixcr_rnaseq_output/E01_rnaseq.align.report.txt"
+grep "Successfully aligned" "$WORKDIR/mixcr_rnaseq_output/E01_rnaseq.align.report.txt"
+
+# Comparar con C01
+echo ""
+echo "=== MiXCR C01 clonotype count ==="
+grep "Final clonotype count" "$WORKDIR/mixcr_rnaseq_output/C01_rnaseq.assemble.report.txt"
+grep "Total sequencing reads" "$WORKDIR/mixcr_rnaseq_output/C01_rnaseq.align.report.txt"
+grep "Successfully aligned" "$WORKDIR/mixcr_rnaseq_output/C01_rnaseq.align.report.txt"
+
+=== Total reads per sample ===
+C01: 20161756 reads
+E01: 23966622 reads
+F01: 21201912 reads
+
+=== MiXCR E01 clonotype count ===
+Final clonotype count: 10
+Total sequencing reads: 23966622
+Successfully aligned reads: 2260 (0.01%)
+
+=== MiXCR C01 clonotype count ===
+Final clonotype count: 348
+Total sequencing reads: 20161756
+Successfully aligned reads: 4666 (0.02%)
+
+# One 4-1BB⁺ sample (E01) showed markedly fewer detectable clonotypes (n=10) 
+# compared to the other two donors in this group (n=209 and n=348), despite comparable sequencing depth, 
+# possibly reflecting inter-donor variability in TCR clonotype diversity or T cell frequency. 
+# Given the small sample size (n=3 per group), these results should be interpreted with caution.
+
+
+#################################################################################################
+# Get read count column (MiXCR uses 'readCount' or 'Read count') 
+# Check column names
+message("\nColumn names: ", paste(colnames(clones_df)[1:10], collapse = ", "))
+
+# Column names: cloneId, ReadCount, Frequency, targetSequences, targetQualities, 
+# allVHitsWithScore, allDHitsWithScore, allJHitsWithScore, allCHitsWithScore, allVAlignments
+ 
+# Standardize: find the read count column
+count_col <- colnames(clones_df)[grep("readCount|Read count|reads", 
+                                       colnames(clones_df), ignore.case = TRUE)[1]]
+freq_col  <- colnames(clones_df)[grep("readFraction|Read fraction|frequency", 
+                                       colnames(clones_df), ignore.case = TRUE)[1]]
+
+message("Using count column: ", count_col)
+message("Using freq column:  ", freq_col)
+
+clones_df <- clones_df %>%
+  rename(ReadCount = all_of(count_col),
+         Frequency = all_of(freq_col))
+
+##################################################################################################
+# Frequency categories 
+cat_levels <- c("rare", "low", "medium", "high", "hyperexpanded")
+cat_cols   <- c(
+  "rare"          = "#F4D03F",
+  "low"           = "#82E0AA",
+  "medium"        = "#5DADE2",
+  "high"          = "#E59866",
+  "hyperexpanded" = "#C0392B"
+)
+
+clones_df <- clones_df %>%
+  mutate(Category = case_when(
+    Frequency > 0      & Frequency <= 1e-05 ~ "rare",
+    Frequency > 1e-05  & Frequency <= 1e-04 ~ "low",
+    Frequency > 1e-04  & Frequency <= 1e-03 ~ "medium",
+    Frequency > 1e-03  & Frequency <= 1e-02 ~ "high",
+    Frequency > 1e-02                        ~ "hyperexpanded",
+    TRUE                                     ~ NA_character_
+  )) %>%
+  filter(!is.na(Category)) %>%
+  mutate(Category = factor(Category, levels = cat_levels))
+
+#############################################################################
+# PLOT 1  Number of clonotypes per sample 
+clone_counts <- clones_df %>%
+  group_by(Sample, Group) %>%
+  summarise(NumClones = n(), .groups = "drop")
+
+# Summary for error bars
+clone_summary <- clone_counts %>%
+  group_by(Group) %>%
+  summarise(Mean = mean(NumClones), SD = sd(NumClones), .groups = "drop")
+
+p1 <- ggplot(clone_counts, aes(x = Group, y = NumClones, colour = Group)) +
+  geom_errorbar(data = clone_summary,
+                aes(x = Group, ymin = Mean - SD, ymax = Mean + SD),
+                width = 0.15, linewidth = 0.6, colour = "grey40",
+                inherit.aes = FALSE) +
+  geom_crossbar(data = clone_summary,
+                aes(x = Group, y = Mean, ymin = Mean, ymax = Mean),
+                width = 0.3, linewidth = 0.6, colour = "grey30",
+                inherit.aes = FALSE) +
+  geom_jitter(aes(fill = Group), width = 0.08, size = 3,
+              shape = 21, colour = "white", stroke = 0.4) +
+  stat_compare_means(method = "wilcox.test", label = "p.format",
+                     label.x = 1.5,
+                     label.y = max(clone_counts$NumClones) * 1.12,
+                     size = 3.5) +
+  scale_fill_manual(values   = group_cols) +
+  scale_colour_manual(values = group_cols) +
+  scale_y_continuous(expand = expansion(mult = c(0.05, 0.18)),
+                     labels = scales::comma) +
+  labs(title = "Number of TCR clonotypes",
+       x = NULL, y = "Number of clonotypes") +
+  theme_classic(base_size = 11) +
+  theme(legend.position = "none",
+        plot.title = element_text(size = 10, face = "bold", hjust = 0.5),
+        axis.text.x = element_text(size = 10, face = "bold",
+                                   colour = c("#2980B9", "#C0392B")))
+#############################################################################
+#PLOT 2  Clonotype distribution (%) per group 
+cat_dist <- clones_df %>%
+  group_by(Group, Category) %>%
+  summarise(N = n(), .groups = "drop") %>%
+  group_by(Group) %>%
+  mutate(Pct = N / sum(N) * 100)
+
+p2 <- ggplot(cat_dist, aes(x = Group, y = Pct, fill = Category)) +
+  geom_col(width = 0.55, colour = "black", linewidth = 0.3) +
+  scale_fill_manual(values = cat_cols, breaks = rev(cat_levels)) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.02)),
+                     labels = scales::percent_format(scale = 1)) +
+  labs(title = "Clonotype distribution per group",
+       x = NULL, y = "% of clonotypes", fill = "Category") +
+  theme_classic(base_size = 11) +
+  theme(plot.title = element_text(size = 10, face = "bold", hjust = 0.5),
+        axis.text.x = element_text(size = 10, face = "bold",
+                                   colour = c("#2980B9", "#C0392B")),
+        legend.title = element_text(size = 9),
+        legend.text  = element_text(size = 8))
+
+#############################################################################
+# Shannon diversity 
+shannon_df <- clones_df %>%
+  group_by(Sample, Group) %>%
+  summarise(Shannon = diversity(ReadCount, index = "shannon"), .groups = "drop")
+
+message("\nShannon diversity:")
+print(shannon_df)
+
+shannon_summary <- shannon_df %>%
+  group_by(Group) %>%
+  summarise(Mean = mean(Shannon), SD = sd(Shannon), .groups = "drop")
+
+p3 <- ggplot(shannon_df, aes(x = Group, y = Shannon, colour = Group)) +
+  geom_errorbar(data = shannon_summary,
+                aes(x = Group, ymin = Mean - SD, ymax = Mean + SD),
+                width = 0.15, linewidth = 0.6, colour = "grey40",
+                inherit.aes = FALSE) +
+  geom_crossbar(data = shannon_summary,
+                aes(x = Group, y = Mean, ymin = Mean, ymax = Mean),
+                width = 0.3, linewidth = 0.6, colour = "grey30",
+                inherit.aes = FALSE) +
+  geom_jitter(aes(fill = Group), width = 0.08, size = 3,
+              shape = 21, colour = "white", stroke = 0.4) +
+  stat_compare_means(method = "wilcox.test", label = "p.format",
+                     label.x = 1.5, size = 3.5) +
+  scale_fill_manual(values   = group_cols) +
+  scale_colour_manual(values = group_cols) +
+  scale_y_continuous(expand = expansion(mult = c(0.05, 0.18))) +
+  labs(title = "TCR clonotype diversity",
+       x = NULL, y = "Shannon diversity index") +
+  theme_classic(base_size = 11) +
+  theme(legend.position = "none",
+        plot.title = element_text(size = 10, face = "bold", hjust = 0.5),
+        axis.text.x = element_text(size = 10, face = "bold",
+                                   colour = c("#2980B9", "#C0392B")))
+
+# Shannon diversity:
+# A tibble: 6 × 3
+#   Sample Group  Shannon
+# <chr>  <fct>    <dbl>
+#   1 C01  CELL+    5.61
+# 2 D01    CELL-    2.61
+# 3 E01    CELL+    1.44
+# 4 F01    CELL+    5.03
+# 5 G01    CELL-    5.84
+# 6 H01    CELL-    4.20
+
+
+# The Shannon diversity index measures how many different clonotypes there are and how evenly they are distributed. 
+# A high value indicates a diverse repertoire (many different clonotypes, none dominant). 
+# A low value indicates a repertoire that is not very diverse or has a highly dominant clonotype.
+
+# E01 has a low Shannon index (1.44) because it has few clonotypes and probably
+# one or two dominant ones. But note that D01 (4-1BB-) also has a low Shannon index (2.61) 
+# and only 20 clonotypes.  So this is not a pattern specific to CELL+; 
+# there is inter-donor variability in both groups.
+# This actually reinforces the message: there is biological variability between donors but no systematic pattern between groups.
+
+# Shannon diversity index was also comparable between groups 
+(CELL+: median 5.03, range 1.44–5.61; CELL-: median 4.20, range 2.61–5.84), 
+# with inter-donor variability observed in both subsets.
+
+# What this data show and how to interpret them:
+# The Shannon diversity index was comparable between CELL+ and CELL- CD4 T cells 
+# (mean ± SD: 4.03 ± 2.18 vs 4.22 ± 1.62, respectively; Wilcoxon p=NS), 
+# with inter-donor variability observed in both groups. 
+# The similar diversity indices, together with comparable clonotype numbers and frequency distributions, 
+# suggest that CELL+ and CELL- T cells do not differ in their TCR repertoire composition. 
+# These findings argue against antigen-driven clonal selection as the basis for 
+# the distinct transcriptional phenotype.
+#############################################################################
+# Save figures 
+ggsave("Figure6C_MiXCR_nclones.pdf",      p1, width = 3.0, height = 4.0)
+ggsave("Figure6C_MiXCR_distribution.pdf", p2, width = 3.5, height = 4.0)
+ggsave("Figure6C_MiXCR_diversity.pdf",    p3, width = 3.0, height = 4.0)
+
+# Main combined figure: clonotype number + distribution (as Reno requested)
+combined <- p1 + p2 +
+  plot_annotation(
+    title = "TCR clonotypes in CELL+ vs CELL-",
+    theme = theme(plot.title = element_text(size = 11, face = "bold", hjust = 0.5))
+  )
+ggsave("Figure6C_MiXCR_combined.pdf", combined, width = 6.5, height = 4.2)
+ggsave("Figure6C_MiXCR_combined.svg", combined, width = 6.5, height = 4.2)
+
+# Summary table 
+summary_table <- clone_counts %>%
+  left_join(shannon_df, by = c("Sample", "Group")) %>%
+  arrange(Group, Sample)
+
+write_csv(summary_table, "Figure6C_MiXCR_summary.csv")
+print(summary_table)
+
+message("\nDone!")
+message("Main figure: Figure6C_MiXCR_combined.pdf")
+
+
+combined <- p1 + p2 + p3 +
+  plot_layout(widths = c(1, 1, 1)) +
+  plot_annotation(
+    title = "TCR clonotypes in CELL+ vs CELL- CD4 T cells",
+    theme = theme(plot.title = element_text(size = 11, face = "bold",
+                                            hjust = 0.5))
+  )
+ 
+ggsave("Figure6C_final_3panels.pdf", combined, width = 9.0, height = 4.2)
+ggsave("Figure6C_final_3panels.svg", combined, width = 9.0, height = 4.2)
+
+############################################################################################
+
