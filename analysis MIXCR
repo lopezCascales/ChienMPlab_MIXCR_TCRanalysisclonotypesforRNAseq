@@ -1,1 +1,11 @@
 
+./run_mixcr_rnaseq.sh
+MiXCR version:
+MiXCR v4.7.0 (built Wed Aug 07 21:19:48 CEST 2024; rev=976ba14139; branch=no_branch; host=fv-az1019-185)
+RepSeq.IO v2.5.0 (rev=06fa1852ee)
+MiLib v3.5.0 (rev=b6cfcdc2af)
+Built-in V/D/J/C library: repseqio.v5.1
+
+
+
+##################################################################################################################
