@@ -1,1 +1,368 @@
 
+# How many reads there are in the folder fastq files (We have 2 forders: fastq/, and mixcr_fastq/)
+echo "=== fastq/ (bulk?) ==="
+zcat fastq/I25-1078-C01_S7_R1_001.fastq.gz | wc -l | awk '{print $1/4, "reads"}'
+
+echo "=== mixcr_fastq/ (TCR enriched?) ==="
+zcat mixcr_fastq/I25-1078-C01_S82_R1_001.fastq.gz | wc -l | awk '{print $1/4, "reads"}'
+
+# To check the first sequence reads in our files — (If there are TCR enriched they should be: )
+
+echo ""
+echo "=== First 8 sequences fastq/ ==="
+zcat fastq/I25-1078-C01_S7_R1_001.fastq.gz | head -32 | grep -v "^@" | grep -v "^+" | grep "^[ACGT]"
+
+echo ""
+echo "=== First 8 sequences mixcr_fastq/ ==="
+zcat mixcr_fastq/I25-1078-C01_S82_R1_001.fastq.gz | head -32 | grep -v "^@" | grep -v "^+" | grep "^[ACGT]"
+
+echo "=== mixcr_fastq/ (TCR enriched?) ==="
+zcat mixcr_fastq/I25-1078-C01_S82_R1_001.fastq.gz | wc -l | awk '{print $1/4, "reads"}'
+
+
+# check first sequences of both folder files — si son TCR enriched deberían
+# start with V(D)J sequences, no with housekeeping genes 
+
+# === fastq/ (bulk?) ===
+# 20161756 reads
+# === mixcr_fastq/ (TCR enriched?) ===
+# 2411089 reads
+
+# fastq/ folder aprox 20M reads → bulk RNA-seq (the one you used for HTSeq/DESeq2)
+# mixcr_fastq/ folder aprox 2.4M reads → also bulk, but subsampled or from a smaller lane
+
+# ===  First 8 sequences fastq/ ===
+# GGCTTTGAGAGCATAAGGCTTCTGGGTCCCCTTCTGTTTGCATCTGTACAC
+# GGTCTTGGTGGTAGTAGCAAATATTCAAACGAGAACTTTGAAGGCCGAAGT
+# TTTTAGTAGAGAGGGGGTTTCACCATGTTGCCCAGGCTGGTCGTGAACTCC
+# TCGTATTACACCTGAGGAGGCCAAGTACAAGTTGTGCAAAGTGAGAAAGAT
+# GCCTTGGAAAGCGTCGCGGTTCCGGCGGCGTCCGGTGAGCTCTCGCTGGCC
+# GAGTATGAGTTCCTCACTCCAGTTGAGGAGGCTCCCAAGGGCATGCTGGCG
+# GGCTGGGAGTTTGGGACCAGCCTGACCAACATGGAGAAACCCCATCTCTAC
+# GTCTTTCGCCCCTATACCCAGGTCGGACGACCGATTTGCACGTCAGGACCG
+
+# === First 8 sequences mixcr_fastq/ ===
+# TCGGCGATCAGAGGGCGATGAAGTTCTAGATCCATTGAGACAAGCTCTAGA
+# CAACAGACCGGAGCTTCTCAGCCGTCAGGGCCCCAAACCGTACGGGCACCT
+# TCTGGTAAAGGGCCCGAACAGCTTCACCACGGCGGTCATGTACTTCCTGTC
+# TTTATACCAAGAAGGTTGGGAAAGCACCAAAATCTGCATGTGGTGTGTGCC
+# ATAGAGATTAATACAACTACTTAAAAAATATAGTCAATAGGTTACTAAGAT
+# CCCATATCCGCAGCAGGTCTCCAAGGTGAACAGCCTCTGGCATGTTGGAAC
+# GTCCTGTGTGCCGGCAGCGCTTTCTGCTCAAGAATCTCCGGCCCAATCGAC
+# TCTTAAAGGTTTCCCTGTGAAATTACAAATGTACATGGATCAACATCTGTC
+
+# The sequences in both folders look the same — mixed housekeeping genes, nothing to indicate TCR enrichment. 
+# There is no enriched TCR library.
+########################################################################################################
+
+# Since bulk RNA-seq libraries were not enriched for V(D)J sequences, 
+# TCR repertoire activity was assessed by quantifying expression of TCR variable, 
+# joining and constant genes (TRAV, TRAJ, TRAC, TRBV, TRBJ, TRBC1/2) from HTSeq read counts, 
+# normalized as counts per million (CPM). Groups were compared using the Wilcoxon rank-sum test.
+
+# Results will be: These are not clonotypes but rather TCR gene expression.
+# Figure caption: TCR gene expression in CELLS⁺ vs CELLS⁻ T cells
+
+## In R
+
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(readr)
+library(ggpubr)
+library(pheatmap)
+library(patchwork)
+
+# TCR gene reference 
+tcr_ref <- read_csv(
+"ENSG,Symbol,Chain
+ENSG00000277734,TRAC,TRA
+ENSG00000211751,TRBC1,TRB
+ENSG00000211772,TRBC2,TRB
+ENSG00000211666,TRDC,TRD
+ENSG00000211673,TRGC1,TRG
+ENSG00000211668,TRGC2,TRG
+ENSG00000276308,TRAV1-1,TRA
+ENSG00000229134,TRAV1-2,TRA
+ENSG00000211801,TRAV2,TRA
+ENSG00000211800,TRAV3,TRA
+ENSG00000211799,TRAV4,TRA
+ENSG00000211798,TRAV5,TRA
+ENSG00000211797,TRAV6,TRA
+ENSG00000211796,TRAV7,TRA
+ENSG00000211795,TRAV8-1,TRA
+ENSG00000211794,TRAV8-2,TRA
+ENSG00000211793,TRAV8-3,TRA
+ENSG00000211792,TRAV8-4,TRA
+ENSG00000211791,TRAV9-1,TRA
+ENSG00000211790,TRAV9-2,TRA
+ENSG00000211789,TRAV10,TRA
+ENSG00000211788,TRAV12-1,TRA
+ENSG00000211787,TRAV12-2,TRA
+ENSG00000211786,TRAV12-3,TRA
+ENSG00000211785,TRAV13-1,TRA
+ENSG00000211784,TRAV13-2,TRA
+ENSG00000211783,TRAV14DV4,TRA
+ENSG00000211782,TRAV16,TRA
+ENSG00000211781,TRAV17,TRA
+ENSG00000211780,TRAV18,TRA
+ENSG00000211779,TRAV19,TRA
+ENSG00000211778,TRAV20,TRA
+ENSG00000211777,TRAV21,TRA
+ENSG00000211776,TRAV22,TRA
+ENSG00000211775,TRAV23DV6,TRA
+ENSG00000211774,TRAV24,TRA
+ENSG00000211773,TRAV25,TRA
+ENSG00000211771,TRAV26-1,TRA
+ENSG00000211770,TRAV26-2,TRA
+ENSG00000211769,TRAV27,TRA
+ENSG00000211768,TRAV29DV5,TRA
+ENSG00000211767,TRAV30,TRA
+ENSG00000211766,TRAV34,TRA
+ENSG00000211765,TRAV35,TRA
+ENSG00000211764,TRAV36DV7,TRA
+ENSG00000211763,TRAV38-1,TRA
+ENSG00000211762,TRAV38-2DV8,TRA
+ENSG00000211761,TRAV39,TRA
+ENSG00000211760,TRAV40,TRA
+ENSG00000211759,TRAV41,TRA
+ENSG00000211658,TRAJ1,TRA
+ENSG00000211659,TRAJ2,TRA
+ENSG00000211660,TRAJ3,TRA
+ENSG00000211661,TRAJ4,TRA
+ENSG00000211662,TRAJ5,TRA
+ENSG00000211663,TRAJ6,TRA
+ENSG00000211664,TRAJ7,TRA
+ENSG00000211665,TRAJ8,TRA
+ENSG00000211813,TRBV2,TRB
+ENSG00000211814,TRBV3-1,TRB
+ENSG00000211815,TRBV4-1,TRB
+ENSG00000211816,TRBV4-2,TRB
+ENSG00000211817,TRBV4-3,TRB
+ENSG00000211818,TRBV5-1,TRB
+ENSG00000211819,TRBV5-4,TRB
+ENSG00000211820,TRBV5-5,TRB
+ENSG00000211821,TRBV5-6,TRB
+ENSG00000211822,TRBV5-8,TRB
+ENSG00000211823,TRBV6-1,TRB
+ENSG00000211824,TRBV6-2,TRB
+ENSG00000211825,TRBV6-5,TRB
+ENSG00000211826,TRBV6-6,TRB
+ENSG00000211827,TRBV6-8,TRB
+ENSG00000211828,TRBV6-9,TRB
+ENSG00000211829,TRBV7-2,TRB
+ENSG00000211830,TRBV9,TRB
+ENSG00000211831,TRBV10-1,TRB
+ENSG00000211832,TRBV10-2,TRB
+ENSG00000211833,TRBV10-3,TRB
+ENSG00000211834,TRBV11-1,TRB
+ENSG00000211835,TRBV11-2,TRB
+ENSG00000211836,TRBV12-3,TRB
+ENSG00000211837,TRBV12-4,TRB
+ENSG00000211838,TRBV13,TRB
+ENSG00000211839,TRBV14,TRB
+ENSG00000211840,TRBV15,TRB
+ENSG00000211841,TRBV16,TRB
+ENSG00000211842,TRBV18,TRB
+ENSG00000211843,TRBV19,TRB
+ENSG00000211844,TRBV20-1,TRB
+ENSG00000211845,TRBV25-1,TRB
+ENSG00000211846,TRBV27,TRB
+ENSG00000211847,TRBV28,TRB
+ENSG00000211848,TRBV29-1,TRB
+ENSG00000211849,TRBV30,TRB
+ENSG00000211750,TRBJ1-1,TRB
+ENSG00000211749,TRBJ1-2,TRB
+ENSG00000211748,TRBJ1-3,TRB
+ENSG00000211747,TRBJ1-4,TRB
+ENSG00000211746,TRBJ1-5,TRB
+ENSG00000211745,TRBJ1-6,TRB
+ENSG00000211744,TRBJ2-1,TRB
+ENSG00000211743,TRBJ2-2,TRB
+ENSG00000211742,TRBJ2-3,TRB
+ENSG00000211741,TRBJ2-4,TRB
+ENSG00000211740,TRBJ2-5,TRB
+ENSG00000211739,TRBJ2-6,TRB
+ENSG00000211738,TRBJ2-7,TRB",
+show_col_types = FALSE)
+
+
+head(tcr_ref)
+# A tibble: 6 × 3
+# ENSG            Symbol Chain
+# <chr>           <chr>  <chr>
+# 1 ENSG00000277734 TRAC   TRA  
+# 2 ENSG00000211751 TRBC1  TRB  
+# 3 ENSG00000211772 TRBC2  TRB  
+# 4 ENSG00000211666 TRDC   TRD  
+# 5 ENSG00000211673 TRGC1  TRG  
+# 6 ENSG00000211668 TRGC2  TRG  
+
+message("TCR reference loaded: ", nrow(tcr_ref), " genes")
+
+# TCR reference loaded: 108 genes
+
+# Load and filter counts (Our "Input HTseq style" file.txt)
+counts_raw <- read_tsv("countsHTSeq.txt", show_col_types = FALSE)
+
+tcr_counts <- counts_raw %>%
+  filter(GENEID %in% tcr_ref$ENSG) %>%
+  left_join(tcr_ref, by = c("GENEID" = "ENSG"))
+
+message("TCR genes found in counts file: ", nrow(tcr_counts))
+# TCR genes found in counts file: 88 
+
+# Library sizes (from all genes, for CPM normalisation) 
+lib_sizes <- counts_raw %>%
+  summarise(across(-GENEID, sum)) %>%
+  pivot_longer(everything(), names_to = "Sample", values_to = "LibSize")
+
+sample_meta <- tibble(
+  Sample = c("F01counts", "C01counts", "E01counts",
+             "G01counts", "H01counts", "D01counts"),
+  Group  = c("4-1BB+", "4-1BB+", "4-1BB+",
+             "4-1BB-", "4-1BB-", "4-1BB-")
+) %>% mutate(Group = factor(Group, levels = c("4-1BB-", "4-1BB+")))
+
+group_cols <- c("4-1BB+" = "#C0392B", "4-1BB-" = "#2980B9")
+
+# Long format + CPM 
+tcr_long <- tcr_counts %>%
+  pivot_longer(cols = ends_with("counts"),
+               names_to = "Sample", values_to = "RawCounts") %>%
+  left_join(lib_sizes,   by = "Sample") %>%
+  left_join(sample_meta, by = "Sample") %>%
+  mutate(
+    CPM     = (RawCounts / LibSize) * 1e6,
+    log2CPM = log2(CPM + 1)
+  )
+
+# PLOT 1 — Total TCR expression per sample
+total_per_sample <- tcr_long %>%
+  group_by(Sample, Group) %>%
+  summarise(TotalCPM = sum(CPM), .groups = "drop")
+
+p1 <- ggplot(total_per_sample, aes(x = Group, y = TotalCPM, fill = Group)) +
+  geom_boxplot(width = 0.45, outlier.shape = NA, alpha = 0.6,
+               colour = "black", linewidth = 0.4) +
+  geom_jitter(aes(colour = Group), width = 0.08, size = 2.5) +
+  stat_compare_means(method = "wilcox.test", label = "p.format",
+                     label.x = 1.5,
+                     label.y = max(total_per_sample$TotalCPM) * 1.08,
+                     size = 3.2) +
+  scale_fill_manual(values  = group_cols) +
+  scale_colour_manual(values = group_cols) +
+  scale_y_continuous(expand = expansion(mult = c(0.05, 0.15)),
+                     labels = scales::comma) +
+  labs(title = "Total TCR gene expression",
+       x = NULL, y = "Total CPM (TCR genes)") +
+  theme_classic(base_size = 11) +
+  theme(legend.position = "none",
+        plot.title = element_text(size = 10, face = "bold", hjust = 0.5))
+
+# 5. PLOT 2 — By chain (TRA / TRB)
+chain_summary <- tcr_long %>%
+  filter(Chain %in% c("TRA", "TRB")) %>%
+  group_by(Sample, Group, Chain) %>%
+  summarise(TotalCPM = sum(CPM), .groups = "drop")
+
+p2 <- ggplot(chain_summary, aes(x = Group, y = TotalCPM, fill = Group)) +
+  geom_boxplot(width = 0.45, outlier.shape = NA, alpha = 0.6,
+               colour = "black", linewidth = 0.4) +
+  geom_jitter(aes(colour = Group), width = 0.08, size = 2.5) +
+  stat_compare_means(method = "wilcox.test", label = "p.format",
+                     label.x = 1.5, size = 3.0) +
+  scale_fill_manual(values  = group_cols) +
+  scale_colour_manual(values = group_cols) +
+  scale_y_continuous(expand = expansion(mult = c(0.05, 0.2)),
+                     labels = scales::comma) +
+  facet_wrap(~ Chain, scales = "free_y") +
+  labs(title = "TCR expression by chain",
+       x = NULL, y = "Total CPM") +
+  theme_classic(base_size = 11) +
+  theme(legend.position = "none",
+        plot.title = element_text(size = 10, face = "bold", hjust = 0.5),
+        strip.background = element_blank(),
+        strip.text = element_text(face = "bold", size = 10))
+
+# 6. PLOT 3 — Heatmap top 40 TCR genes 
+top_genes <- tcr_long %>%
+  group_by(Symbol) %>%
+  summarise(MaxExpr = max(log2CPM)) %>%
+  filter(MaxExpr > 0) %>%
+  arrange(desc(MaxExpr)) %>%
+  slice_head(n = 40) %>%
+  pull(Symbol)
+
+heatmap_mat <- tcr_long %>%
+  filter(Symbol %in% top_genes) %>%
+  select(Symbol, Sample, log2CPM) %>%
+  pivot_wider(names_from = Sample, values_from = log2CPM) %>%
+  column_to_rownames("Symbol") %>%
+  as.matrix()
+
+colnames(heatmap_mat) <- gsub("counts", "", colnames(heatmap_mat))
+
+# Reorder: CELL- first, CELL+ second (Our samples)
+col_order <- c("G01", "H01", "D01", "F01", "C01", "E01")
+heatmap_mat <- heatmap_mat[, col_order]
+
+col_ann <- data.frame(
+  Group = c("CELL1-", "CELL2-", "CELL3-", "CELL4+", "CELL5+", "CELL6+"),
+  row.names = col_order
+)
+
+row_ann <- tcr_ref %>%
+  filter(Symbol %in% rownames(heatmap_mat)) %>%
+  select(Symbol, Chain) %>%
+  distinct() %>%
+  column_to_rownames("Symbol")
+
+ann_colors <- list(
+  Group = c("CELL+" = "#C0392B", "CELL-" = "#2980B9"),
+  Chain = c("TRA" = "#8E44AD", "TRB" = "#27AE60", "TRD" = "#E67E22", "TRG" = "#7F8C8D")
+)
+
+pdf("Figure6C_heatmap_TCRgenes.pdf", width = 6, height = 8)
+pheatmap(
+  heatmap_mat,
+  scale             = "row",
+  cluster_cols      = FALSE,
+  cluster_rows      = TRUE,
+  annotation_col    = col_ann,
+  annotation_row    = row_ann,
+  annotation_colors = ann_colors,
+  color             = colorRampPalette(c("#2980B9", "white", "#C0392B"))(100),
+  border_color      = NA,
+  fontsize_row      = 7,
+  fontsize_col      = 9,
+  main              = "TCR gene expression\nCELL+ vs CELL−",
+  silent            = TRUE
+)
+dev.off()
+
+# ── 7. Save combined boxplots ─────────────────────────────────────────────────
+ggsave("Figure6C_boxplot_totalTCR.pdf",  p1, width = 3.0, height = 4.0)
+ggsave("Figure6C_boxplot_byChain.pdf",   p2, width = 4.5, height = 4.0)
+
+combined <- p1 + p2 + plot_layout(widths = c(1, 2)) +
+  plot_annotation(
+    title = "TCR gene expression in CELL+ vs CELL-",
+    theme = theme(plot.title = element_text(size = 11, face = "bold", hjust = 0.5))
+  )
+ggsave("Figure6C_combined_boxplots.pdf", combined, width = 7.5, height = 4.2)
+
+# ── 8. Summary stats ──────────────────────────────────────────────────────────
+stats_table <- total_per_sample %>%
+  group_by(Group) %>%
+  summarise(Mean = round(mean(TotalCPM), 1),
+            SD   = round(sd(TotalCPM), 1),
+            .groups = "drop")
+
+write_csv(stats_table, "Figure6C_stats_summary.csv")
+print(stats_table)
+
+message("\nDone. Output: Figure6C_boxplot_totalTCR.pdf, Figure6C_boxplot_byChain.pdf,")
+message("Figure6C_heatmap_TCRgenes.pdf, Figure6C_combined_boxplots.pdf")
+
+###############################################################################################################
