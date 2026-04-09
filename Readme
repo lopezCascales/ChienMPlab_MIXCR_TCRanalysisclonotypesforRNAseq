@@ -1,1 +1,17 @@
+####################################################
+# Author: Maria Teresa Lopez Cascales (Postdoctoral Bioinformatician Researcher)
+# Chien lab
+####################################################
 
+# This folder contains Scripts for Analysis MIXCR or TCR rpertories in Bulk or single-cell RNA seq data (Phenotype distributed)
+# CELL+ vs CELL-.
+
+## for RNA seq data
+  # Input HTseq style
+  # analysis HTseq counts input
+
+## for MIXCR analysis 
+  # run_mixcr_rnaseq.sh
+  # analysis MIXCR
+
+######################################################
